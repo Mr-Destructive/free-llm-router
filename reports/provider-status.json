@@ -3,7 +3,7 @@
     "name": "gemini",
     "alive": true,
     "http_code": 200,
-    "latency_ms": 455592.282802,
+    "latency_ms": 8612.152263999995,
     "model": "gemini-2.5-flash",
     "error": "",
     "note": ""
@@ -12,7 +12,7 @@
     "name": "kilo",
     "alive": false,
     "http_code": 404,
-    "latency_ms": 668.8728919999676,
+    "latency_ms": 814.7901829999995,
     "model": "",
     "error": "{\"error\":\"The requested model 'minimax/minimax-m3:free' does not exist. Please use an exact model id as listed on /api/gateway/models. If this is a newly released model, please try again in a few minu",
     "note": ""
@@ -21,7 +21,7 @@
     "name": "zen",
     "alive": false,
     "http_code": 429,
-    "latency_ms": 158.5808689999908,
+    "latency_ms": 152.74269100000026,
     "model": "",
     "error": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.",
     "note": ""
@@ -30,25 +30,25 @@
     "name": "ovh",
     "alive": true,
     "http_code": 200,
-    "latency_ms": 972.022303000017,
+    "latency_ms": 1158.1109719999959,
     "model": "gpt-oss-20b",
     "error": "",
     "note": ""
   },
   {
     "name": "llm7",
-    "alive": false,
-    "http_code": 400,
-    "latency_ms": 290.643407999994,
-    "model": "",
-    "error": "{\"error\":{\"message\":\"Model 'minimax-m2.7' is currently unavailable.\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"model_unavailable\"}}",
+    "alive": true,
+    "http_code": 200,
+    "latency_ms": 2268.214577000002,
+    "model": "minimax-m2.7",
+    "error": "",
     "note": ""
   },
   {
     "name": "aihorde",
     "alive": false,
     "http_code": 200,
-    "latency_ms": 420.5899749999844,
+    "latency_ms": 246.2458620000021,
     "model": "",
     "error": "no text models available",
     "note": "alive for images only"
@@ -57,7 +57,7 @@
     "name": "ollama-cloud",
     "alive": false,
     "http_code": 401,
-    "latency_ms": 187.30549299999666,
+    "latency_ms": 153.88017499999762,
     "model": "",
     "error": "{\"error\":{\"message\":\"Unauthorized\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n",
     "note": "requires API key"
@@ -65,17 +65,17 @@
   {
     "name": "pollinations",
     "alive": false,
-    "http_code": 200,
-    "latency_ms": 529.3808229999968,
+    "http_code": 400,
+    "latency_ms": 2325.5693420000016,
     "model": "",
-    "error": "HTTP 200",
+    "error": "HTTP 400",
     "note": ""
   },
   {
     "name": "perplexity",
     "alive": false,
     "http_code": 403,
-    "latency_ms": 30.655590999970173,
+    "latency_ms": 67.83752100000129,
     "model": "",
     "error": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam",
     "note": "Cloudflare-gated"
