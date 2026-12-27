@@ -306,6 +306,11 @@ def _clean_repeated(raw: str) -> str:
     """
     text = raw.strip()
     n = len(text)
+    if n > 2000:
+        # The exhaustive search below is roughly quadratic and runs on the event
+        # loop; on long answers it blocked the server for minutes. Long inputs
+        # use linear-time checks for the two shapes Gemini actually produces.
+        return _strip_gemini_artifacts(_dedupe_long(text))
     best: str | None = None
     best_len = 0
     for i in range(n):
@@ -318,6 +323,37 @@ def _clean_repeated(raw: str) -> str:
                 break
     result = best if best is not None else text
     return _strip_gemini_artifacts(result)
+
+
+def _dedupe_long(text: str) -> str:
+    """Linear-time dedupe for long Gemini bodies.
+
+    1. Exact copies ("AAAA"): the smallest period from the KMP prefix function.
+    2. Cumulative stream snapshots ("A1 A1A2 A1A2A3"): the final snapshot starts
+       at the last occurrence of the answer's opening characters.
+    """
+    n = len(text)
+    pi = [0] * n
+    for i in range(1, n):
+        k = pi[i - 1]
+        while k and text[i] != text[k]:
+            k = pi[k - 1]
+        if text[i] == text[k]:
+            k += 1
+        pi[i] = k
+    period = n - pi[-1]
+    if period < n and n % period == 0:
+        return text[:period]
+    # Snapshots restart with the same opening; the longest one is the full answer
+    # (the stream can end on a partial snapshot, so "last" isn't always "full").
+    head = text[:20]
+    if text.count(head) > 1:
+        snaps = [head + seg for seg in text.split(head)[1:]]
+        full = max(snaps, key=len)
+        # genuine snapshots (not a phrase that recurs); Gemini may revise the tail of a partial one
+        if all(full.startswith(s[:max(20, int(len(s) * 0.8))]) for s in snaps):
+            return full
+    return text
 
 
 def _strip_gemini_artifacts(text: str) -> str:

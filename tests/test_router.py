@@ -147,3 +147,13 @@ def test_probe_result_dataclass():
     assert result.latency_ms == 1.5
     assert result.model == ""
     assert result.error == "boom"
+
+
+def test_clean_repeated_long_bodies_are_fast_and_correct():
+    import time
+
+    answer = "".join(f"Paragraph {i}: generators yield values lazily, one at a time. " for i in range(120))
+    for body in (answer * 3, answer[:3000] + answer[:6000] + answer):  # exact copies, cumulative snapshots
+        start = time.monotonic()
+        assert _clean_repeated(body) == answer.strip()
+        assert time.monotonic() - start < 1  # the quadratic version took minutes here
