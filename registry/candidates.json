@@ -1,0 +1,2421 @@
+{
+  "about": "Endpoints scripts/discover.py scans for working chat models. Grows automatically from the models.dev catalog. adapter pins the API style when known (else the catalog's SDK type or probing decides). Anonymous by default; if the env var in auth_env is set, the key is sent only to that base_url. models lists models to try when the endpoint cannot list them.",
+  "candidates": [
+    {
+      "name": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "auth_env": "OPENROUTER_API_KEY"
+    },
+    {
+      "name": "aimlapi",
+      "base_url": "https://api.aimlapi.com/v1",
+      "auth_env": "AIMLAPI_KEY"
+    },
+    {
+      "name": "kilo",
+      "base_url": "https://api.kilo.ai/api/gateway/v1"
+    },
+    {
+      "name": "ovh",
+      "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
+    },
+    {
+      "name": "llm7",
+      "base_url": "https://api.llm7.io/v1"
+    },
+    {
+      "name": "zen",
+      "base_url": "https://opencode.ai/zen/v1",
+      "bearer": "public",
+      "headers": {
+        "User-Agent": "opencode/1.2.31"
+      }
+    },
+    {
+      "name": "huggingface",
+      "base_url": "https://router.huggingface.co/v1",
+      "auth_env": "HF_TOKEN"
+    },
+    {
+      "name": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "auth_env": "GROQ_API_KEY"
+    },
+    {
+      "name": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "auth_env": "CEREBRAS_API_KEY"
+    },
+    {
+      "name": "sambanova",
+      "base_url": "https://api.sambanova.ai/v1",
+      "auth_env": "SAMBANOVA_API_KEY"
+    },
+    {
+      "name": "nvidia",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "auth_env": "NVIDIA_API_KEY"
+    },
+    {
+      "name": "together",
+      "base_url": "https://api.together.xyz/v1",
+      "auth_env": "TOGETHER_API_KEY"
+    },
+    {
+      "name": "deepinfra",
+      "base_url": "https://api.deepinfra.com/v1/openai",
+      "auth_env": "DEEPINFRA_API_KEY"
+    },
+    {
+      "name": "fireworks",
+      "base_url": "https://api.fireworks.ai/inference/v1",
+      "auth_env": "FIREWORKS_API_KEY"
+    },
+    {
+      "name": "novita",
+      "base_url": "https://api.novita.ai/v3/openai",
+      "auth_env": "NOVITA_API_KEY"
+    },
+    {
+      "name": "hyperbolic",
+      "base_url": "https://api.hyperbolic.xyz/v1",
+      "auth_env": "HYPERBOLIC_API_KEY"
+    },
+    {
+      "name": "nebius",
+      "base_url": "https://api.studio.nebius.com/v1",
+      "auth_env": "NEBIUS_API_KEY"
+    },
+    {
+      "name": "chutes",
+      "base_url": "https://llm.chutes.ai/v1",
+      "auth_env": "CHUTES_API_KEY"
+    },
+    {
+      "name": "mistral",
+      "base_url": "https://api.mistral.ai/v1",
+      "auth_env": "MISTRAL_API_KEY"
+    },
+    {
+      "name": "cohere",
+      "base_url": "https://api.cohere.com",
+      "auth_env": "COHERE_API_KEY",
+      "adapter": "cohere-v2"
+    },
+    {
+      "name": "upstage",
+      "base_url": "https://api.upstage.ai/v1",
+      "auth_env": "UPSTAGE_API_KEY"
+    },
+    {
+      "name": "inception",
+      "base_url": "https://api.inceptionlabs.ai/v1",
+      "auth_env": "INCEPTION_API_KEY"
+    },
+    {
+      "name": "perplexity",
+      "base_url": "https://api.perplexity.ai",
+      "auth_env": "PERPLEXITY_API_KEY"
+    },
+    {
+      "name": "xai",
+      "base_url": "https://api.x.ai/v1",
+      "auth_env": "XAI_API_KEY"
+    },
+    {
+      "name": "deepseek",
+      "base_url": "https://api.deepseek.com/v1",
+      "auth_env": "DEEPSEEK_API_KEY"
+    },
+    {
+      "name": "moonshot",
+      "base_url": "https://api.moonshot.ai/v1",
+      "auth_env": "MOONSHOT_API_KEY"
+    },
+    {
+      "name": "dashscope",
+      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "auth_env": "DASHSCOPE_API_KEY"
+    },
+    {
+      "name": "zhipu",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "auth_env": "ZHIPU_API_KEY"
+    },
+    {
+      "name": "siliconflow",
+      "base_url": "https://api.siliconflow.com/v1",
+      "auth_env": "SILICONFLOW_API_KEY"
+    },
+    {
+      "name": "siliconflow-cn",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "auth_env": "SILICONFLOW_API_KEY"
+    },
+    {
+      "name": "minimax",
+      "base_url": "https://api.minimax.io/v1",
+      "auth_env": "MINIMAX_API_KEY"
+    },
+    {
+      "name": "stepfun",
+      "base_url": "https://api.stepfun.com/v1",
+      "auth_env": "STEPFUN_API_KEY"
+    },
+    {
+      "name": "volcengine",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "auth_env": "ARK_API_KEY"
+    },
+    {
+      "name": "qianfan",
+      "base_url": "https://qianfan.baidubce.com/v2",
+      "auth_env": "QIANFAN_API_KEY"
+    },
+    {
+      "name": "hunyuan",
+      "base_url": "https://api.hunyuan.cloud.tencent.com/v1",
+      "auth_env": "HUNYUAN_API_KEY"
+    },
+    {
+      "name": "lingyi",
+      "base_url": "https://api.lingyiwanwu.com/v1",
+      "auth_env": "LINGYI_API_KEY"
+    },
+    {
+      "name": "aihubmix",
+      "base_url": "https://aihubmix.com/v1",
+      "auth_env": "AIHUBMIX_API_KEY"
+    },
+    {
+      "name": "ollama-cloud",
+      "base_url": "https://ollama.com",
+      "auth_env": "OLLAMA_API_KEY",
+      "adapter": "ollama-chat"
+    },
+    {
+      "name": "anthropic",
+      "base_url": "https://api.anthropic.com/v1",
+      "auth_env": "ANTHROPIC_API_KEY",
+      "adapter": "anthropic-messages"
+    },
+    {
+      "name": "google",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "auth_env": "GEMINI_API_KEY",
+      "adapter": "gemini"
+    },
+    {
+      "name": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "auth_env": "OPENAI_API_KEY",
+      "adapter": "openai-chat"
+    },
+    {
+      "name": "pollinations",
+      "base_url": "https://text.pollinations.ai",
+      "adapter": "text-get",
+      "models": [
+        "openai"
+      ]
+    },
+    {
+      "name": "evroc",
+      "base_url": "https://models.think.evroc.com/v1",
+      "source": "models.dev",
+      "auth_env": "EVROC_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.evroc.com/products/think/think.html"
+    },
+    {
+      "name": "cline-pass",
+      "base_url": "https://api.cline.bot/api/v1",
+      "source": "models.dev",
+      "auth_env": "CLINE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.cline.bot/getting-started/clinepass"
+    },
+    {
+      "name": "paraloncloud",
+      "base_url": "https://paraloncloud.com/v1",
+      "source": "models.dev",
+      "auth_env": "PARALONCLOUD_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://paraloncloud.com/docs/inference-api"
+    },
+    {
+      "name": "hostinger-router",
+      "base_url": "https://router.hostinger.com/v1",
+      "source": "models.dev",
+      "auth_env": "HOSTINGER_ROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.hostinger.com/ai-router"
+    },
+    {
+      "name": "inferall",
+      "base_url": "https://api.inferall.ai/v1",
+      "source": "models.dev",
+      "auth_env": "INFERALL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://inferall.ai/docs"
+    },
+    {
+      "name": "qiniu-ai",
+      "base_url": "https://api.qnaigc.com/v1",
+      "source": "models.dev",
+      "auth_env": "QINIU_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://developer.qiniu.com/aitokenapi"
+    },
+    {
+      "name": "munito",
+      "base_url": "https://api.munito.ai/inference/v1",
+      "source": "models.dev",
+      "auth_env": "MUNITO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.munito.ai/models"
+    },
+    {
+      "name": "kimi-code-plan-global",
+      "base_url": "https://api.kimi.ai/coding/v1",
+      "source": "models.dev",
+      "auth_env": "KIMI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.kimi.com/code/docs/en/kimi-code/models.html"
+    },
+    {
+      "name": "above",
+      "base_url": "https://api.above.dev/v1",
+      "source": "models.dev",
+      "auth_env": "ABOVE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://above.dev/docs"
+    },
+    {
+      "name": "zai-coding-plan",
+      "base_url": "https://api.z.ai/api/coding/paas/v4",
+      "source": "models.dev",
+      "auth_env": "ZHIPU_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.z.ai/devpack/overview"
+    },
+    {
+      "name": "gisoo",
+      "base_url": "https://gisoo.pro/api/v1",
+      "source": "models.dev",
+      "auth_env": "GISOO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://gisoo.pro/docs/models"
+    },
+    {
+      "name": "minimax-cn-coding-plan",
+      "base_url": "https://api.minimax.cn/anthropic/v1",
+      "source": "models.dev",
+      "auth_env": "MINIMAX_API_KEY",
+      "adapter": "anthropic-messages",
+      "doc": "https://platform.minimax.cn/docs/m-plan/intro"
+    },
+    {
+      "name": "zenmux",
+      "base_url": "https://zenmux.ai/api/v1",
+      "source": "models.dev",
+      "auth_env": "ZENMUX_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.zenmux.ai"
+    },
+    {
+      "name": "zhipuai-coding-plan",
+      "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
+      "source": "models.dev",
+      "auth_env": "ZHIPU_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.bigmodel.cn/cn/coding-plan/overview"
+    },
+    {
+      "name": "aipg",
+      "base_url": "https://api.aipowergrid.io/v1",
+      "source": "models.dev",
+      "auth_env": "AIPG_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://aipowergrid.io/docs/integrations"
+    },
+    {
+      "name": "nova",
+      "base_url": "https://api.nova.amazon.com/v1",
+      "source": "models.dev",
+      "auth_env": "NOVA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://nova.amazon.com/dev/documentation"
+    },
+    {
+      "name": "modelis",
+      "base_url": "https://modelishub.com/v1",
+      "source": "models.dev",
+      "auth_env": "MODELIS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://modelishub.com/pricing"
+    },
+    {
+      "name": "powerspring",
+      "base_url": "https://api.powerspring.eu/v1",
+      "source": "models.dev",
+      "auth_env": "POWERSPRING_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://powerspring.eu/models"
+    },
+    {
+      "name": "model-oracle-ai",
+      "base_url": "https://api.modeloracle.com/api/v1",
+      "source": "models.dev",
+      "auth_env": "MODEL_ORACLE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://modeloracle.com/setup/"
+    },
+    {
+      "name": "llmgateway",
+      "base_url": "https://api.llmgateway.io/v1",
+      "source": "models.dev",
+      "auth_env": "LLMGATEWAY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://llmgateway.io/docs"
+    },
+    {
+      "name": "isoquant",
+      "base_url": "https://api.isoquant.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ISOQUANT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://isoquant.ai/docs"
+    },
+    {
+      "name": "gnani",
+      "base_url": "https://api.vachana.ai/v1",
+      "source": "models.dev",
+      "auth_env": "GNANI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.gnani.ai/api/LLM/overview"
+    },
+    {
+      "name": "jalapeno",
+      "base_url": "https://api.jalapeno-cloud.ai/v1",
+      "source": "models.dev",
+      "auth_env": "JALAPENO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.jalapeno-cloud.ai/docs/"
+    },
+    {
+      "name": "graphn",
+      "base_url": "https://model.graphn.ai/v1",
+      "source": "models.dev",
+      "auth_env": "GRAPHN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://graphn.ai/docs/getting-started"
+    },
+    {
+      "name": "hubris",
+      "base_url": "https://api.hubris.pw/v1",
+      "source": "models.dev",
+      "auth_env": "HUBRIS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://hubris.pro/models"
+    },
+    {
+      "name": "zerogpu",
+      "base_url": "https://api.zerogpu.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ZEROGPU_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.zerogpu.ai/docs/model-catalog"
+    },
+    {
+      "name": "steadyrouter",
+      "base_url": "https://api.steadyrouter.com/v1",
+      "source": "models.dev",
+      "auth_env": "STEADYROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.steadyrouter.com/site/docs.html?utm_source=models.dev"
+    },
+    {
+      "name": "saygm",
+      "base_url": "https://api.saygm.com/v1",
+      "source": "models.dev",
+      "auth_env": "SAYGM_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://saygm.com"
+    },
+    {
+      "name": "anonrouter",
+      "base_url": "https://api.anonrouter.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ANONROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.anonrouter.ai/models"
+    },
+    {
+      "name": "uplinkswitch",
+      "base_url": "https://api.uplinkswitch.com/v1",
+      "source": "models.dev",
+      "auth_env": "UPLINKSWITCH_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://uplinkswitch.ai/models"
+    },
+    {
+      "name": "lyceum",
+      "base_url": "https://api.lyceum.technology/openai/v1",
+      "source": "models.dev",
+      "auth_env": "LYCEUM_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.lyceum.technology/docs/inference/serverless"
+    },
+    {
+      "name": "trustedrouter",
+      "base_url": "https://api.trustedrouter.com/v1",
+      "source": "models.dev",
+      "auth_env": "TRUSTEDROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://trustedrouter.com/docs"
+    },
+    {
+      "name": "arcee",
+      "base_url": "https://api.arcee.ai/api/v1",
+      "source": "models.dev",
+      "auth_env": "ARCEE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.arcee.ai"
+    },
+    {
+      "name": "stepfun-ai-step-plan",
+      "base_url": "https://api.stepfun.ai/step_plan/v1",
+      "source": "models.dev",
+      "auth_env": "STEPFUN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.stepfun.ai/docs/en/step-plan/integrations/reasoning-api"
+    },
+    {
+      "name": "ofox",
+      "base_url": "https://api.ofox.ai/v1",
+      "source": "models.dev",
+      "auth_env": "OFOX_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://ofox.ai/docs"
+    },
+    {
+      "name": "vultr",
+      "base_url": "https://api.vultrinference.com/v1",
+      "source": "models.dev",
+      "auth_env": "VULTR_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://api.vultrinference.com/"
+    },
+    {
+      "name": "inference-coop",
+      "base_url": "https://gateway.inference.coop/v1",
+      "source": "models.dev",
+      "auth_env": "INFERENCE_COOP_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://inference.coop"
+    },
+    {
+      "name": "fastrouter",
+      "base_url": "https://go.fastrouter.ai/api/v1",
+      "source": "models.dev",
+      "auth_env": "FASTROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://fastrouter.ai/models"
+    },
+    {
+      "name": "tencent-coding-plan",
+      "base_url": "https://api.lkeap.cloud.tencent.com/coding/v3",
+      "source": "models.dev",
+      "auth_env": "TENCENT_CODING_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cloud.tencent.com/document/product/1772/128947"
+    },
+    {
+      "name": "infer",
+      "base_url": "https://infer.flow7.org/v1",
+      "source": "models.dev",
+      "auth_env": "INFER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://infer.flow7.org/opencode"
+    },
+    {
+      "name": "xiaomi",
+      "base_url": "https://api.xiaomimimo.com/v1",
+      "source": "models.dev",
+      "auth_env": "XIAOMI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.xiaomimimo.com/#/docs"
+    },
+    {
+      "name": "humain",
+      "base_url": "https://api.node.humainaic.com/v1",
+      "source": "models.dev",
+      "auth_env": "HUMAIN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.node.humain.com"
+    },
+    {
+      "name": "outerlabs",
+      "base_url": "https://api.outerlabs.ai/v1",
+      "source": "models.dev",
+      "auth_env": "OUTERLABS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://outerlabs.ai/docs"
+    },
+    {
+      "name": "aiand",
+      "base_url": "https://api.aiand.com/v1",
+      "source": "models.dev",
+      "auth_env": "AIAND_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.aiand.com/"
+    },
+    {
+      "name": "nan",
+      "base_url": "https://api.nan.builders/v1",
+      "source": "models.dev",
+      "auth_env": "NAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://nan.builders/docs/models"
+    },
+    {
+      "name": "abacus",
+      "base_url": "https://routellm.abacus.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ABACUS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://abacus.ai/help/api"
+    },
+    {
+      "name": "cloudferro-sherlock",
+      "base_url": "https://api-sherlock.cloudferro.com/openai/v1",
+      "source": "models.dev",
+      "auth_env": "CLOUDFERRO_SHERLOCK_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.cloudferro.com/en/latest/sherlock/sherlock.html"
+    },
+    {
+      "name": "drun",
+      "base_url": "https://chat.d.run/v1",
+      "source": "models.dev",
+      "auth_env": "DRUN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.d.run"
+    },
+    {
+      "name": "lucidquery",
+      "base_url": "https://api.lucidquery.com/v1",
+      "source": "models.dev",
+      "auth_env": "LUCIDQUERY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://lucidquery.com/docs"
+    },
+    {
+      "name": "openreason",
+      "base_url": "https://api.openreason.app/v1",
+      "source": "models.dev",
+      "auth_env": "OPENREASON_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://openreason.app/docs"
+    },
+    {
+      "name": "gmicloud",
+      "base_url": "https://api.gmi-serving.com/v1",
+      "source": "models.dev",
+      "auth_env": "GMICLOUD_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.gmicloud.ai/inference-engine/api-reference/llm-api-reference"
+    },
+    {
+      "name": "tensorx",
+      "base_url": "https://api.tensorx.ai/v1",
+      "source": "models.dev",
+      "auth_env": "TENSORX_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.tensorx.ai/"
+    },
+    {
+      "name": "opper",
+      "base_url": "https://api.opper.ai/v3/compat",
+      "source": "models.dev",
+      "auth_env": "OPPER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://opper.ai/models"
+    },
+    {
+      "name": "teamorouter",
+      "base_url": "https://api.teamorouter.com/v1",
+      "source": "models.dev",
+      "auth_env": "TEAMOROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://teamorouter.com/docs/api-integration"
+    },
+    {
+      "name": "scaleway",
+      "base_url": "https://api.scaleway.ai/v1",
+      "source": "models.dev",
+      "auth_env": "SCALEWAY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.scaleway.com/en/docs/generative-apis/"
+    },
+    {
+      "name": "aixy",
+      "base_url": "https://api.aixy-gateway.com/v1",
+      "source": "models.dev",
+      "auth_env": "AIXY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.aixy-gateway.com/integrations/overview"
+    },
+    {
+      "name": "moonshotai-cn",
+      "base_url": "https://api.moonshot.cn/v1",
+      "source": "models.dev",
+      "auth_env": "MOONSHOT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.kimi.com/docs/api/chat"
+    },
+    {
+      "name": "requesty",
+      "base_url": "https://router.requesty.ai/v1",
+      "source": "models.dev",
+      "auth_env": "REQUESTY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://requesty.ai/solution/llm-routing/models"
+    },
+    {
+      "name": "wafer-ai",
+      "base_url": "https://pass.wafer.ai/v1",
+      "source": "models.dev",
+      "auth_env": "WAFER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.wafer.ai/serverless/models"
+    },
+    {
+      "name": "llmtr",
+      "base_url": "https://llmtr.com/v1",
+      "source": "models.dev",
+      "auth_env": "LLMTR_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://llmtr.com/docs"
+    },
+    {
+      "name": "aistupidlevel",
+      "base_url": "https://aistupidlevel.info/v1",
+      "source": "models.dev",
+      "auth_env": "AISTUPIDLEVEL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://aistupidlevel.info/router/docs"
+    },
+    {
+      "name": "crossmodel",
+      "base_url": "https://api.crossmodel.ai/v1",
+      "source": "models.dev",
+      "auth_env": "CROSSMODEL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.crossmodel.ai/docs"
+    },
+    {
+      "name": "boundless",
+      "base_url": "https://api.inference.boundless.network/v1",
+      "source": "models.dev",
+      "auth_env": "BOUNDLESS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://inference.boundless.network/models"
+    },
+    {
+      "name": "tokenlab",
+      "base_url": "https://api.tokenlab.sh/v1",
+      "source": "models.dev",
+      "auth_env": "TOKENLAB_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://tokenlab.sh/docs"
+    },
+    {
+      "name": "greenpt",
+      "base_url": "https://api.greenpt.ai/v1",
+      "source": "models.dev",
+      "auth_env": "GREENPT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.greenpt.ai"
+    },
+    {
+      "name": "bailing",
+      "base_url": "https://api.ant-ling.com/v1",
+      "source": "models.dev",
+      "auth_env": "BAILING_API_TOKEN",
+      "adapter": "openai-chat",
+      "doc": "https://developer.ant-ling.com/zh-CN/docs"
+    },
+    {
+      "name": "meragpt",
+      "base_url": "https://meragpt.com/v1",
+      "source": "models.dev",
+      "auth_env": "MERAGPT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://meragpt.com/docs/models"
+    },
+    {
+      "name": "tokenwatt",
+      "base_url": "https://api.tokenwatt.io/v1",
+      "source": "models.dev",
+      "auth_env": "TOKENWATT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.tokenwatt.io/api.html"
+    },
+    {
+      "name": "toapis",
+      "base_url": "https://toapis.com/v1",
+      "source": "models.dev",
+      "auth_env": "TOAPIS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.toapis.com"
+    },
+    {
+      "name": "phase",
+      "base_url": "https://router.phase.xyz/v1",
+      "source": "models.dev",
+      "auth_env": "PHASE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://router.phase.xyz/models"
+    },
+    {
+      "name": "orcarouter",
+      "base_url": "https://api.orcarouter.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ORCAROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.orcarouter.ai"
+    },
+    {
+      "name": "moneo",
+      "base_url": "https://api.moneo.one/v1",
+      "source": "models.dev",
+      "auth_env": "MONEO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://moneo.one/api.html"
+    },
+    {
+      "name": "friendli",
+      "base_url": "https://api.friendli.ai/serverless/v1",
+      "source": "models.dev",
+      "auth_env": "FRIENDLI_TOKEN",
+      "adapter": "openai-chat",
+      "doc": "https://friendli.ai/docs/guides/serverless_endpoints/introduction"
+    },
+    {
+      "name": "tencent-token-plan-intl",
+      "base_url": "https://tokenhub-intl.tencentcloudmaas.com/plan/v3",
+      "source": "models.dev",
+      "auth_env": "TENCENT_TOKEN_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://intl.cloud.tencent.com/document/product/1300/81315"
+    },
+    {
+      "name": "ezkielyna",
+      "base_url": "https://api.ezkielyna.store/v1",
+      "source": "models.dev",
+      "auth_env": "EZKIELYNA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://ezkielyna.store/models"
+    },
+    {
+      "name": "iteracompute",
+      "base_url": "https://api.iteracompute.com/v1",
+      "source": "models.dev",
+      "auth_env": "ITERACOMPUTE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://iteracompute.com/docs.html"
+    },
+    {
+      "name": "morph",
+      "base_url": "https://api.morphllm.com/v1",
+      "source": "models.dev",
+      "auth_env": "MORPH_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.morphllm.com/introduction"
+    },
+    {
+      "name": "helicone",
+      "base_url": "https://ai-gateway.helicone.ai/v1",
+      "source": "models.dev",
+      "auth_env": "HELICONE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://helicone.ai/models"
+    },
+    {
+      "name": "rayline",
+      "base_url": "https://api.rayline.ai/v1",
+      "source": "models.dev",
+      "auth_env": "RAYLINE_API_KEY",
+      "adapter": "anthropic-messages",
+      "doc": "https://docs.rayline.ai/tools/opencode"
+    },
+    {
+      "name": "augure",
+      "base_url": "https://api.augureai.ca/v1",
+      "source": "models.dev",
+      "auth_env": "AUGURE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://augureai.ca/docs/api"
+    },
+    {
+      "name": "vispark",
+      "base_url": "https://api.lab.vispark.in/v1",
+      "source": "models.dev",
+      "auth_env": "VISPARK_LAB_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://lab.vispark.in/#vision"
+    },
+    {
+      "name": "wallaby",
+      "base_url": "https://api.wallabytoken.com/v1",
+      "source": "models.dev",
+      "auth_env": "WALLABY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://wallabytoken.com/docs"
+    },
+    {
+      "name": "nokeep",
+      "base_url": "https://nokeep.ai/v1",
+      "source": "models.dev",
+      "auth_env": "NOKEEP_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://nokeep.ai/docs"
+    },
+    {
+      "name": "kitani",
+      "base_url": "https://api.kitani.ai/v1",
+      "source": "models.dev",
+      "auth_env": "KITANI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://kitani.ai/docs"
+    },
+    {
+      "name": "xiaomi-token-plan-sgp",
+      "base_url": "https://token-plan-sgp.xiaomimimo.com/v1",
+      "source": "models.dev",
+      "auth_env": "XIAOMI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.xiaomimimo.com/#/docs"
+    },
+    {
+      "name": "stepping-stone",
+      "base_url": "https://llm.stoney-cloud.com/v1",
+      "source": "models.dev",
+      "auth_env": "STONEY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.stepping-stone.ch/en/products/artificial-intelligence"
+    },
+    {
+      "name": "synthorai",
+      "base_url": "https://synthorai.io/v1",
+      "source": "models.dev",
+      "auth_env": "SYNTHORAI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://synthorai.io/docs/"
+    },
+    {
+      "name": "perplexity-agent",
+      "base_url": "https://api.perplexity.ai/v1",
+      "source": "models.dev",
+      "auth_env": "PERPLEXITY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.perplexity.ai/docs/agent-api/models"
+    },
+    {
+      "name": "pendra",
+      "base_url": "https://api.pendra.ai/api/v1",
+      "source": "models.dev",
+      "auth_env": "PENDRA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://pendra.ai/docs/integrations/opencode"
+    },
+    {
+      "name": "merge-gateway",
+      "base_url": "https://api-gateway.merge.dev/v1/ai-sdk",
+      "source": "models.dev",
+      "auth_env": "MERGE_GATEWAY_API_KEY",
+      "doc": "https://docs.merge.dev/merge-gateway"
+    },
+    {
+      "name": "kuae-cloud-coding-plan",
+      "base_url": "https://coding-plan-endpoint.kuaecloud.net/v1",
+      "source": "models.dev",
+      "auth_env": "KUAE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/"
+    },
+    {
+      "name": "umans-ai-coding-plan",
+      "base_url": "https://api.code.umans.ai/v1",
+      "source": "models.dev",
+      "auth_env": "UMANS_AI_CODING_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://app.umans.ai/offers/code/docs"
+    },
+    {
+      "name": "echo",
+      "base_url": "https://echo.tracerml.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ECHO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://app.tracerml.ai/docs"
+    },
+    {
+      "name": "trustedtokens",
+      "base_url": "https://api.trustedtokens.eu/v1",
+      "source": "models.dev",
+      "auth_env": "TRUSTEDTOKENS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://trustedtokens.eu/docs"
+    },
+    {
+      "name": "commandcode",
+      "base_url": "https://api.commandcode.ai/provider/v1",
+      "source": "models.dev",
+      "auth_env": "CMD_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://commandcode.ai/docs/provider"
+    },
+    {
+      "name": "subq",
+      "base_url": "https://api.subq.ai/v1",
+      "source": "models.dev",
+      "auth_env": "SUBQ_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.subq.ai/"
+    },
+    {
+      "name": "adaption",
+      "base_url": "https://api.prod.adaptionlabs.ai/api/v1",
+      "source": "models.dev",
+      "auth_env": "ADAPTION_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.adaptionlabs.ai"
+    },
+    {
+      "name": "oci",
+      "base_url": "https://inference.generativeai.us-chicago-1.oci.oraclecloud.com/openai/v1",
+      "source": "models.dev",
+      "auth_env": "OCI_GENAI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm"
+    },
+    {
+      "name": "routing-run",
+      "base_url": "https://api.routing.run/v1",
+      "source": "models.dev",
+      "auth_env": "ROUTING_RUN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://app.routing.run/docs"
+    },
+    {
+      "name": "auriko",
+      "base_url": "https://api.auriko.ai/v1",
+      "source": "models.dev",
+      "auth_env": "AURIKO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.auriko.ai"
+    },
+    {
+      "name": "watt",
+      "base_url": "https://api.watt-cloud.com/v1",
+      "source": "models.dev",
+      "auth_env": "WATT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.watt-cloud.com/docs/"
+    },
+    {
+      "name": "ainetcafe",
+      "base_url": "https://microquickjs.com/v1",
+      "source": "models.dev",
+      "auth_env": "AINETCAFE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://ainetcafe.com/k3/guides/"
+    },
+    {
+      "name": "aki-io",
+      "base_url": "https://aki.io/openai/v1",
+      "source": "models.dev",
+      "auth_env": "AKI_IO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://aki.io/docs/"
+    },
+    {
+      "name": "fiftyx",
+      "base_url": "https://api.ai.50x.energy/v1",
+      "source": "models.dev",
+      "auth_env": "FIFTYX_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://ai.50x.energy/docs"
+    },
+    {
+      "name": "adzuki",
+      "base_url": "https://adzukiai.com/v1",
+      "source": "models.dev",
+      "auth_env": "ADZUKI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://adzukiai.com/docs"
+    },
+    {
+      "name": "xxapi",
+      "base_url": "https://xxapi.ai/v1",
+      "source": "models.dev",
+      "auth_env": "XXAPI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.xxapi.ai/opencode"
+    },
+    {
+      "name": "primalabs",
+      "base_url": "https://api.primalabs.ai/v1",
+      "source": "models.dev",
+      "auth_env": "PRIMALABS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.primalabs.ai/inference/models"
+    },
+    {
+      "name": "reflection",
+      "base_url": "https://api.reflection.ai/openai/v1",
+      "source": "models.dev",
+      "auth_env": "REFLECTION_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://developers.reflection.ai/models"
+    },
+    {
+      "name": "claudinio",
+      "base_url": "https://api.claudin.io/v1",
+      "source": "models.dev",
+      "auth_env": "CLAUDINIO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://claudin.io"
+    },
+    {
+      "name": "teapot-router",
+      "base_url": "https://api.teapotrouter.com/v1",
+      "source": "models.dev",
+      "auth_env": "TEAPOT_ROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://teapotrouter.com/docs"
+    },
+    {
+      "name": "opencode-go",
+      "base_url": "https://opencode.ai/inference/go/openai/v1",
+      "source": "models.dev",
+      "auth_env": "OPENCODE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://opencode.ai/v2/docs/console/go/"
+    },
+    {
+      "name": "proxystacks",
+      "base_url": "https://proxystacks.com/v1",
+      "source": "models.dev",
+      "auth_env": "RELAY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://proxystacks.com/en/docs/opencode"
+    },
+    {
+      "name": "engy",
+      "base_url": "https://api.engy.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ENGY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://engy.ai/pricing"
+    },
+    {
+      "name": "minimax-coding-plan",
+      "base_url": "https://api.minimax.io/anthropic/v1",
+      "source": "models.dev",
+      "auth_env": "MINIMAX_API_KEY",
+      "adapter": "anthropic-messages",
+      "doc": "https://platform.minimax.io/docs/m-plan/intro"
+    },
+    {
+      "name": "infersia",
+      "base_url": "https://api.infersia.com/v1",
+      "source": "models.dev",
+      "auth_env": "INFERSIA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://infersia.com/models"
+    },
+    {
+      "name": "verda",
+      "base_url": "https://inference.verda.com/v1",
+      "source": "models.dev",
+      "auth_env": "VERDA_INFERENCE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.verda.com/inference/quickstart/"
+    },
+    {
+      "name": "cheapllm",
+      "base_url": "https://cheapllm.shop/v1",
+      "source": "models.dev",
+      "auth_env": "CHEAPLLM_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cheapllm.shop/docs"
+    },
+    {
+      "name": "mallard",
+      "base_url": "https://api.mallardai.co.uk/v1",
+      "source": "models.dev",
+      "auth_env": "MALLARD_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://mallardai.co.uk/docs/"
+    },
+    {
+      "name": "runinfra",
+      "base_url": "https://api.runinfra.ai/v1",
+      "source": "models.dev",
+      "auth_env": "RUNINFRA_GATEWAY_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.rightnowai.co/docs/open-models"
+    },
+    {
+      "name": "alibaba-coding-plan-cn",
+      "base_url": "https://coding.dashscope.aliyuncs.com/v1",
+      "source": "models.dev",
+      "auth_env": "ALIBABA_CODING_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://help.aliyun.com/zh/model-studio/coding-plan"
+    },
+    {
+      "name": "modular",
+      "base_url": "https://api.modular.com/v1",
+      "source": "models.dev",
+      "auth_env": "MODULAR_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.modular.com/models"
+    },
+    {
+      "name": "neosmith",
+      "base_url": "https://router.neosmith.ai/v1",
+      "source": "models.dev",
+      "auth_env": "NEOSMITH_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://neosmith.ai/docs"
+    },
+    {
+      "name": "sandbase",
+      "base_url": "https://api.sandbase.ai/v1",
+      "source": "models.dev",
+      "auth_env": "SANDBASE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.sandbase.ai/docs/model-api-reference/llm-models"
+    },
+    {
+      "name": "subconscious",
+      "base_url": "https://api.subconscious.dev/v1",
+      "source": "models.dev",
+      "auth_env": "SUBCONSCIOUS_API_KEY",
+      "adapter": "anthropic-messages",
+      "doc": "https://docs.subconscious.dev"
+    },
+    {
+      "name": "poolside",
+      "base_url": "https://inference.poolside.ai/v1",
+      "source": "models.dev",
+      "auth_env": "POOLSIDE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.poolside.ai"
+    },
+    {
+      "name": "nano-gpt",
+      "base_url": "https://nano-gpt.com/api/v1",
+      "source": "models.dev",
+      "auth_env": "NANO_GPT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.nano-gpt.com"
+    },
+    {
+      "name": "entrim",
+      "base_url": "https://api.entrim.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ENTRIM_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.entrim.ai/model-api/"
+    },
+    {
+      "name": "cedarllm",
+      "base_url": "https://api.cedarllm.com/v1",
+      "source": "models.dev",
+      "auth_env": "CEDARLLM_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cedarllm.com/docs"
+    },
+    {
+      "name": "tokenharbor",
+      "base_url": "https://tokenharbor.ai/v1",
+      "source": "models.dev",
+      "auth_env": "TOKENHARBOR_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://tokenharbor.ai/docs"
+    },
+    {
+      "name": "xiaomi-token-plan-ams",
+      "base_url": "https://token-plan-ams.xiaomimimo.com/v1",
+      "source": "models.dev",
+      "auth_env": "XIAOMI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.xiaomimimo.com/#/docs"
+    },
+    {
+      "name": "xpersona",
+      "base_url": "https://www.xpersona.co/v1",
+      "source": "models.dev",
+      "auth_env": "XPERSONA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.xpersona.co/docs"
+    },
+    {
+      "name": "lowrouter",
+      "base_url": "https://api.lowrouter.ai/v1",
+      "source": "models.dev",
+      "auth_env": "LOWROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://lowrouter.ai/docs/models/available"
+    },
+    {
+      "name": "coralbricks",
+      "base_url": "https://inference.coralbricks.ai/v1",
+      "source": "models.dev",
+      "auth_env": "CORAL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.coralbricks.ai/docs"
+    },
+    {
+      "name": "frogbot",
+      "base_url": "https://app.frogbot.ai/api/v1",
+      "source": "models.dev",
+      "auth_env": "FROGBOT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.frogbot.ai"
+    },
+    {
+      "name": "alibaba-token-plan-cn",
+      "base_url": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+      "source": "models.dev",
+      "auth_env": "ALIBABA_TOKEN_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-overview"
+    },
+    {
+      "name": "blueclaw",
+      "base_url": "https://openai.blueclaw.network/v1",
+      "source": "models.dev",
+      "auth_env": "BLUECLAW_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://blueclaw.network"
+    },
+    {
+      "name": "sagg",
+      "base_url": "https://api.privatedeskai.com/v1",
+      "source": "models.dev",
+      "auth_env": "SAGG_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://api.privatedeskai.com/docs"
+    },
+    {
+      "name": "vancine",
+      "base_url": "https://vancine.com/v1",
+      "source": "models.dev",
+      "auth_env": "VANCINE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://vancine.com/docs"
+    },
+    {
+      "name": "unrestricted",
+      "base_url": "https://api.unrestricted.sh/v1",
+      "source": "models.dev",
+      "auth_env": "UNRESTRICTED_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://unrestricted.sh/reference"
+    },
+    {
+      "name": "mixlayer",
+      "base_url": "https://models.mixlayer.ai/v1",
+      "source": "models.dev",
+      "auth_env": "MIXLAYER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.mixlayer.com"
+    },
+    {
+      "name": "tokenrouter",
+      "base_url": "https://api.tokenrouter.com/v1",
+      "source": "models.dev",
+      "auth_env": "TOKENROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.tokenrouter.com/docs/tokenrouter-feature-guide/"
+    },
+    {
+      "name": "berget",
+      "base_url": "https://api.berget.ai/v1",
+      "source": "models.dev",
+      "auth_env": "BERGET_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://api.berget.ai"
+    },
+    {
+      "name": "cortecs",
+      "base_url": "https://api.cortecs.ai/v1",
+      "source": "models.dev",
+      "auth_env": "CORTECS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://api.cortecs.ai/v1/models"
+    },
+    {
+      "name": "scx-ai",
+      "base_url": "https://api.scx.ai/v1",
+      "source": "models.dev",
+      "auth_env": "SCX_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.scx.ai/docs"
+    },
+    {
+      "name": "abliteration-ai",
+      "base_url": "https://api.abliteration.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ABLIT_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.abliteration.ai/models"
+    },
+    {
+      "name": "korouter",
+      "base_url": "https://korouter.ai/v1",
+      "source": "models.dev",
+      "auth_env": "KOROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://korouter.ai/docs"
+    },
+    {
+      "name": "the-grid-ai",
+      "base_url": "https://api.thegrid.ai/v1",
+      "source": "models.dev",
+      "auth_env": "THEGRID_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://thegrid.ai/docs"
+    },
+    {
+      "name": "superbot-gg",
+      "base_url": "https://api.superbot.gg/v1",
+      "source": "models.dev",
+      "auth_env": "SUPERBOT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://superbot.gg/api"
+    },
+    {
+      "name": "ebcloud",
+      "base_url": "https://maas-api.ebcloud.com/v1",
+      "source": "models.dev",
+      "auth_env": "EBCLOUD_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.ebtech.com/ai/model-api.html"
+    },
+    {
+      "name": "unorouter",
+      "base_url": "https://api.unorouter.com/v1",
+      "source": "models.dev",
+      "auth_env": "UNOROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://unorouter.com/models"
+    },
+    {
+      "name": "stepfun-ai",
+      "base_url": "https://api.stepfun.ai/v1",
+      "source": "models.dev",
+      "auth_env": "STEPFUN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.stepfun.ai/docs/en/overview/concept"
+    },
+    {
+      "name": "kimchi",
+      "base_url": "https://llm.kimchi.dev/openai/v1",
+      "source": "models.dev",
+      "auth_env": "KIMCHI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.kimchi.dev/docs/model-apis-pricing"
+    },
+    {
+      "name": "alibaba-cn",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "source": "models.dev",
+      "auth_env": "DASHSCOPE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.alibabacloud.com/help/en/model-studio/models"
+    },
+    {
+      "name": "melious",
+      "base_url": "https://api.melious.ai/v1",
+      "source": "models.dev",
+      "auth_env": "MELIOUS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://melious.ai/docs/reference/models"
+    },
+    {
+      "name": "stepfun-step-plan",
+      "base_url": "https://api.stepfun.com/step_plan/v1",
+      "source": "models.dev",
+      "auth_env": "STEPFUN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api"
+    },
+    {
+      "name": "inco",
+      "base_url": "https://api.inco.ai/v1",
+      "source": "models.dev",
+      "auth_env": "INCO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.inco.ai/docs"
+    },
+    {
+      "name": "kunavo",
+      "base_url": "https://api.kunavo.com/v1",
+      "source": "models.dev",
+      "auth_env": "KUNAVO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://kunavo.com/docs/quickstart?utm_source=models.dev&utm_medium=directory"
+    },
+    {
+      "name": "bothub",
+      "base_url": "https://openai.bothub.ru/v1",
+      "source": "models.dev",
+      "auth_env": "BOTHUB_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://bothub.ru/models"
+    },
+    {
+      "name": "huawei-maas",
+      "base_url": "https://api.modelarts-maas.com/openai/v1",
+      "source": "models.dev",
+      "auth_env": "MAAS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://support.huaweicloud.com/model-call-maas/model-call-021.html"
+    },
+    {
+      "name": "impossibl",
+      "base_url": "https://api.impossibl.com/v1",
+      "source": "models.dev",
+      "auth_env": "IMPOSSIBL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://impossibl.com/docs/models"
+    },
+    {
+      "name": "hetzner",
+      "base_url": "https://inference.hetzner.com/v1",
+      "source": "models.dev",
+      "auth_env": "HETZNER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.hetzner.com/ai/inference-api/overview"
+    },
+    {
+      "name": "pareto",
+      "base_url": "https://api.paretoinference.com/v1",
+      "source": "models.dev",
+      "auth_env": "PARETO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.paretoinference.com/"
+    },
+    {
+      "name": "byteplus",
+      "base_url": "https://ark.ap-southeast.bytepluses.com/api/v3",
+      "source": "models.dev",
+      "auth_env": "BYTEPLUS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.byteplus.com/en/docs/ModelArk/1529329"
+    },
+    {
+      "name": "autarcho",
+      "base_url": "https://api.autarcho.com/v1",
+      "source": "models.dev",
+      "auth_env": "AUTARCHO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://autarcho.com/use/"
+    },
+    {
+      "name": "lithosai",
+      "base_url": "https://api.lithosai.cloud/v1",
+      "source": "models.dev",
+      "auth_env": "LITHOSAI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.lithosai.com"
+    },
+    {
+      "name": "frequency",
+      "base_url": "https://llm.scalefrequency.com/v2",
+      "source": "models.dev",
+      "auth_env": "FREQUENCY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.miraiminds.co/v2/llm"
+    },
+    {
+      "name": "inferris",
+      "base_url": "https://api.inferris.ai/v1",
+      "source": "models.dev",
+      "auth_env": "INFERRIS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://inferris.ai/developers.md"
+    },
+    {
+      "name": "ai-router",
+      "base_url": "https://api.ai-router.dev/v1",
+      "source": "models.dev",
+      "auth_env": "AI_ROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://ai-router.dev/openai-compatible-api-gateway/"
+    },
+    {
+      "name": "infomaniak",
+      "base_url": "https://api.infomaniak.com/2/ai/${INFOMANIAK_PRODUCT_ID}/openai/v1",
+      "source": "models.dev",
+      "auth_env": "INFOMANIAK_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.infomaniak.com/en/hosting/ai-services/open-source-models"
+    },
+    {
+      "name": "sakana",
+      "base_url": "https://api.sakana.ai/v1",
+      "source": "models.dev",
+      "auth_env": "SAKANA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://console.sakana.ai/models"
+    },
+    {
+      "name": "nodecode",
+      "base_url": "https://api.nodecode.ai/v1",
+      "source": "models.dev",
+      "auth_env": "NODECODE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://nodecode.ai/docs/cyber"
+    },
+    {
+      "name": "edenai",
+      "base_url": "https://api.edenai.run/v3",
+      "source": "models.dev",
+      "auth_env": "EDENAI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.edenai.co"
+    },
+    {
+      "name": "regolo-ai",
+      "base_url": "https://api.regolo.ai/v1",
+      "source": "models.dev",
+      "auth_env": "REGOLO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.regolo.ai/"
+    },
+    {
+      "name": "agentrouter",
+      "base_url": "https://agentrouter.org/v1",
+      "source": "models.dev",
+      "auth_env": "AGENTROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://agentrouter.org/docs/opencode.html"
+    },
+    {
+      "name": "pioneer",
+      "base_url": "https://api.fastino.ai/v1",
+      "source": "models.dev",
+      "auth_env": "PIONEER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://agent.fastino.ai/llms.txt"
+    },
+    {
+      "name": "moark",
+      "base_url": "https://moark.com/v1",
+      "source": "models.dev",
+      "auth_env": "MOARK_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://moark.com/docs/openapi/v1#tag/%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90"
+    },
+    {
+      "name": "standardcompute",
+      "base_url": "https://api.stdcmpt.com/v1",
+      "source": "models.dev",
+      "auth_env": "STANDARDCOMPUTE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.standardcompute.com/models"
+    },
+    {
+      "name": "keln",
+      "base_url": "https://api.keln.ai/v1",
+      "source": "models.dev",
+      "auth_env": "KELN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.keln.ai/models-pricing/"
+    },
+    {
+      "name": "opencode",
+      "base_url": "https://opencode.ai/inference/openai/v1",
+      "source": "models.dev",
+      "auth_env": "OPENCODE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://opencode.ai/v2/docs/console/models/"
+    },
+    {
+      "name": "scnet-token-plan",
+      "base_url": "https://api.scnet.cn/api/llm/v1",
+      "source": "models.dev",
+      "auth_env": "SCNET_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html"
+    },
+    {
+      "name": "novita-ai",
+      "base_url": "https://api.novita.ai/openai",
+      "source": "models.dev",
+      "auth_env": "NOVITA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://novita.ai/docs/guides/introduction"
+    },
+    {
+      "name": "zeldoc",
+      "base_url": "https://api.zeldoc.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ZELDOC_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.zeldoc.ai"
+    },
+    {
+      "name": "sokkan",
+      "base_url": "https://router.sokkan.ch/v1",
+      "source": "models.dev",
+      "auth_env": "SOKKAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://router.sokkan.ch/docs"
+    },
+    {
+      "name": "cheapest-token",
+      "base_url": "https://api.cheapest-token.com/v1",
+      "source": "models.dev",
+      "auth_env": "CHEAPEST_TOKEN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cheapest-token.com/docs/opencode"
+    },
+    {
+      "name": "jzstoken",
+      "base_url": "https://jzstoken.com/api/v1",
+      "source": "models.dev",
+      "auth_env": "JZSTOKEN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://jzstoken.com"
+    },
+    {
+      "name": "refuseless",
+      "base_url": "https://api.refuseless.com/v1",
+      "source": "models.dev",
+      "auth_env": "REFUSELESS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.refuseless.com/models"
+    },
+    {
+      "name": "zai",
+      "base_url": "https://api.z.ai/api/paas/v4",
+      "source": "models.dev",
+      "auth_env": "ZHIPU_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "name": "sparrowcodes",
+      "base_url": "https://api.sparrowcodes.com/v1",
+      "source": "models.dev",
+      "auth_env": "SPARROWCODES_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://sparrowcodes.com/models"
+    },
+    {
+      "name": "phala",
+      "base_url": "https://inference.phala.com/v1",
+      "source": "models.dev",
+      "auth_env": "PHALA_AI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api"
+    },
+    {
+      "name": "zenifra",
+      "base_url": "https://ai.zenifra.com/v1",
+      "source": "models.dev",
+      "auth_env": "ZENIFRA_AI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.zenifra.com"
+    },
+    {
+      "name": "wandb",
+      "base_url": "https://api.inference.wandb.ai/v1",
+      "source": "models.dev",
+      "auth_env": "WANDB_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.coreweave.com/products/inference/serverless"
+    },
+    {
+      "name": "inferx",
+      "base_url": "https://model.inferx.net/endpoints/v1",
+      "source": "models.dev",
+      "auth_env": "INFERX_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://model.inferx.net/catalog/endpoints"
+    },
+    {
+      "name": "sarvam",
+      "base_url": "https://api.sarvam.ai/v2",
+      "source": "models.dev",
+      "auth_env": "SARVAM_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.sarvam.ai/api/token-factory/models"
+    },
+    {
+      "name": "oathbreaker",
+      "base_url": "https://oathbreaker.ai/v1",
+      "source": "models.dev",
+      "auth_env": "OATHBREAKER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://oathbreaker.ai/docs"
+    },
+    {
+      "name": "daoxe",
+      "base_url": "https://daoxe.com/v1",
+      "source": "models.dev",
+      "auth_env": "DAOXE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://daoxe.com/pricing"
+    },
+    {
+      "name": "fortytwo",
+      "base_url": "https://api.fortytwo.network/v1",
+      "source": "models.dev",
+      "auth_env": "FORTYTWO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.fortytwo.network/docs/models"
+    },
+    {
+      "name": "jiekou",
+      "base_url": "https://api.jiekou.ai/openai",
+      "source": "models.dev",
+      "auth_env": "JIEKOU_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.jiekou.ai/docs/support/quickstart?utm_source=github_models.dev"
+    },
+    {
+      "name": "wally",
+      "base_url": "https://inference.runanywhere.ai/v1",
+      "source": "models.dev",
+      "auth_env": "WALLY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.runanywhere.ai/wally-cloud/api"
+    },
+    {
+      "name": "agnes",
+      "base_url": "https://apihub.agnes-ai.com/v1",
+      "source": "models.dev",
+      "auth_env": "AGNES_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://agnes-ai.com/en/docs/overview"
+    },
+    {
+      "name": "runcrate",
+      "base_url": "https://api.runcrate.ai/v1",
+      "source": "models.dev",
+      "auth_env": "RUNCRATE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.runcrate.ai/docs/models/overview"
+    },
+    {
+      "name": "stackit",
+      "base_url": "https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1",
+      "source": "models.dev",
+      "auth_env": "STACKIT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models"
+    },
+    {
+      "name": "dinference",
+      "base_url": "https://api.dinference.com/v1",
+      "source": "models.dev",
+      "auth_env": "DINFERENCE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://dinference.com"
+    },
+    {
+      "name": "zro",
+      "base_url": "https://zro.moonmath.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ZRO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://zro.moonmath.ai/"
+    },
+    {
+      "name": "tencent-token-plan",
+      "base_url": "https://tokenhub.tencentmaas.com/plan/v3",
+      "source": "models.dev",
+      "auth_env": "TENCENT_TOKEN_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cloud.tencent.com/document/product/1823/130060"
+    },
+    {
+      "name": "xiaomi-token-plan-cn",
+      "base_url": "https://token-plan-cn.xiaomimimo.com/v1",
+      "source": "models.dev",
+      "auth_env": "XIAOMI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.xiaomimimo.com/#/docs"
+    },
+    {
+      "name": "snowflake-cortex",
+      "base_url": "https://${SNOWFLAKE_ACCOUNT}.snowflakecomputing.com/api/v2/cortex/v1",
+      "source": "models.dev",
+      "auth_env": "SNOWFLAKE_ACCOUNT",
+      "adapter": "openai-chat",
+      "doc": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api"
+    },
+    {
+      "name": "anyapi",
+      "base_url": "https://api.anyapi.ai/v1",
+      "source": "models.dev",
+      "auth_env": "ANYAPI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.anyapi.ai"
+    },
+    {
+      "name": "aigrow",
+      "base_url": "https://aigrow.gg/v1",
+      "source": "models.dev",
+      "auth_env": "AIGROW_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://aigrow.gg/ai-api/guide"
+    },
+    {
+      "name": "therouter",
+      "base_url": "https://api.therouter.ai/v1",
+      "source": "models.dev",
+      "auth_env": "THEROUTER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://therouter.ai/docs/quickstart/"
+    },
+    {
+      "name": "prime",
+      "base_url": "https://api.pinference.ai/api/v1",
+      "source": "models.dev",
+      "auth_env": "PRIME_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.primeintellect.ai/inference/overview"
+    },
+    {
+      "name": "kimi-code-plan-cn",
+      "base_url": "https://api.kimi.com/coding/v1",
+      "source": "models.dev",
+      "auth_env": "KIMI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.kimi.com/code/docs/en/kimi-code/models.html"
+    },
+    {
+      "name": "neuralwatt",
+      "base_url": "https://api.neuralwatt.com/v1",
+      "source": "models.dev",
+      "auth_env": "NEURALWATT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://portal.neuralwatt.com/docs"
+    },
+    {
+      "name": "sensenova",
+      "base_url": "https://token.sensenova.cn/v1",
+      "source": "models.dev",
+      "auth_env": "SENSENOVA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://platform.sensenova.cn/docs"
+    },
+    {
+      "name": "ambient",
+      "base_url": "https://api.ambient.xyz/v1",
+      "source": "models.dev",
+      "auth_env": "AMBIENT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://ambient.xyz"
+    },
+    {
+      "name": "tokengo",
+      "base_url": "https://api.tokengo.com/v1",
+      "source": "models.dev",
+      "auth_env": "TOKENGO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.tokengo.com/docs"
+    },
+    {
+      "name": "obscurify",
+      "base_url": "https://obscurify.ai/v1",
+      "source": "models.dev",
+      "auth_env": "OBSCURIFY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://obscurify.ai/api-docs"
+    },
+    {
+      "name": "inferenceapis",
+      "base_url": "https://api.inferenceapis.com/v1",
+      "source": "models.dev",
+      "auth_env": "INFERENCEAPIS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://inferenceapis.com/models"
+    },
+    {
+      "name": "apiko",
+      "base_url": "https://api.apiko.app/v1",
+      "source": "models.dev",
+      "auth_env": "APIKO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://apiko.app/docs/introduction"
+    },
+    {
+      "name": "tenstorrent",
+      "base_url": "https://console.tenstorrent.com/v1",
+      "source": "models.dev",
+      "auth_env": "TENSTORRENT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://console.tenstorrent.com"
+    },
+    {
+      "name": "tinfoil",
+      "base_url": "https://inference.tinfoil.sh/v1",
+      "source": "models.dev",
+      "auth_env": "TINFOIL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.tinfoil.sh"
+    },
+    {
+      "name": "unbiased",
+      "base_url": "https://api.unbiased.ai/v1",
+      "source": "models.dev",
+      "auth_env": "UNBIASED_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://unbiased.ai/developers/"
+    },
+    {
+      "name": "doubleword",
+      "base_url": "https://api.doubleword.ai/v1",
+      "source": "models.dev",
+      "auth_env": "DOUBLEWORD_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.doubleword.ai/inference-api/models"
+    },
+    {
+      "name": "kosmik",
+      "base_url": "https://api.koscompute.com/v1",
+      "source": "models.dev",
+      "auth_env": "KOSMIK_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://api.koscompute.com/docs/"
+    },
+    {
+      "name": "digitalocean",
+      "base_url": "https://inference.do-ai.run/v1",
+      "source": "models.dev",
+      "auth_env": "DIGITALOCEAN_ACCESS_TOKEN",
+      "adapter": "openai-chat",
+      "doc": "https://docs.digitalocean.com/products/gradient-ai-platform/details/models/"
+    },
+    {
+      "name": "joingonka",
+      "base_url": "https://gate.joingonka.ai/v1",
+      "source": "models.dev",
+      "auth_env": "JOINGONKA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://gate.joingonka.ai/docs/models"
+    },
+    {
+      "name": "volcengine-coding-plan",
+      "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+      "source": "models.dev",
+      "auth_env": "ARK_CODING_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.volcengine.com/docs/82379/1928261"
+    },
+    {
+      "name": "hyper",
+      "base_url": "https://hyper.charm.land/v1",
+      "source": "models.dev",
+      "auth_env": "HYPER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://hyper.charm.land"
+    },
+    {
+      "name": "uncensuredai",
+      "base_url": "https://uncensuredai.com/v1",
+      "source": "models.dev",
+      "auth_env": "UNCENSURED_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://uncensuredai.com/en/api/reference"
+    },
+    {
+      "name": "munito-eu",
+      "base_url": "https://api.eu.munito.ai/inference/v1",
+      "source": "models.dev",
+      "auth_env": "MUNITO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.munito.ai/regions"
+    },
+    {
+      "name": "abliteratedllm",
+      "base_url": "https://api.abliteratedllm.dev/v1",
+      "source": "models.dev",
+      "auth_env": "ABLITERATEDLLM_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://abliteratedllm.dev/docs/models"
+    },
+    {
+      "name": "cloudflare-workers-ai",
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+      "source": "models.dev",
+      "auth_env": "CLOUDFLARE_ACCOUNT_ID",
+      "adapter": "openai-chat",
+      "doc": "https://developers.cloudflare.com/workers-ai/models/"
+    },
+    {
+      "name": "vivgrid",
+      "base_url": "https://api.vivgrid.com/v1",
+      "source": "models.dev",
+      "auth_env": "VIVGRID_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.vivgrid.com/models"
+    },
+    {
+      "name": "ruapi",
+      "base_url": "https://www.ruapi.ai/v1",
+      "source": "models.dev",
+      "auth_env": "RUAPI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.ruapi.ai/pricing?lng=en"
+    },
+    {
+      "name": "hopper",
+      "base_url": "https://api.withhopper.com/v1",
+      "source": "models.dev",
+      "auth_env": "HOPPER_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://withhopper.com/agents/deepseek-v4.1-flash-1017"
+    },
+    {
+      "name": "github-copilot",
+      "base_url": "https://api.githubcopilot.com",
+      "source": "models.dev",
+      "auth_env": "COPILOT_GITHUB_TOKEN",
+      "adapter": "openai-chat",
+      "doc": "https://docs.github.com/en/copilot"
+    },
+    {
+      "name": "crusoe",
+      "base_url": "https://api.inference.crusoecloud.com/v1",
+      "source": "models.dev",
+      "auth_env": "CRUSOE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.crusoe.ai/serverless-inference/overview/index.html"
+    },
+    {
+      "name": "meta",
+      "base_url": "https://api.meta.ai/v1",
+      "source": "models.dev",
+      "auth_env": "META_MODEL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://dev.meta.ai/docs"
+    },
+    {
+      "name": "inceptron",
+      "base_url": "https://api.inceptron.io/v1",
+      "source": "models.dev",
+      "auth_env": "INCEPTRON_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.inceptron.io"
+    },
+    {
+      "name": "empiriolabs",
+      "base_url": "https://api.empiriolabs.ai/v1",
+      "source": "models.dev",
+      "auth_env": "EMPIRIOLABS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.empiriolabs.ai"
+    },
+    {
+      "name": "amd",
+      "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+      "source": "models.dev",
+      "auth_env": "AMD_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://developer.amd.com.cn/radeon/tokenfactory"
+    },
+    {
+      "name": "concentrate",
+      "base_url": "https://api.concentrate.ai/v1",
+      "source": "models.dev",
+      "auth_env": "CONCENTRATE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://concentrate.ai/docs"
+    },
+    {
+      "name": "databricks",
+      "base_url": "https://${DATABRICKS_HOST}/ai-gateway/mlflow/v1",
+      "source": "models.dev",
+      "auth_env": "DATABRICKS_HOST",
+      "adapter": "openai-chat",
+      "doc": "https://docs.databricks.com/aws/en/machine-learning/foundation-models/"
+    },
+    {
+      "name": "amd-tokenlab",
+      "base_url": "https://api.tokenlab.amd.com/v1",
+      "source": "models.dev",
+      "auth_env": "AMD_TOKENLAB_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://notebooks.amd.com/tokenlab"
+    },
+    {
+      "name": "dothoosh",
+      "base_url": "https://gateway.dothoosh.com/v1",
+      "source": "models.dev",
+      "auth_env": "DOTHOOSH_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://gateway.dothoosh.com/docs"
+    },
+    {
+      "name": "bumo",
+      "base_url": "https://router.bumo.ai/v1",
+      "source": "models.dev",
+      "auth_env": "BUMO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://bumo.ai/docs/api"
+    },
+    {
+      "name": "freemodel",
+      "base_url": "https://cc.freemodel.dev/v1",
+      "source": "models.dev",
+      "auth_env": "FREEMODEL_API_KEY",
+      "adapter": "anthropic-messages",
+      "doc": "https://freemodel.dev"
+    },
+    {
+      "name": "tokenify",
+      "base_url": "https://api.tokenify.dev/v1",
+      "source": "models.dev",
+      "auth_env": "TOKENIFY_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.tokenify.dev/docs/"
+    },
+    {
+      "name": "302ai",
+      "base_url": "https://api.302.ai/v1",
+      "source": "models.dev",
+      "adapter": "openai-chat",
+      "doc": "https://doc.302.ai"
+    },
+    {
+      "name": "synthetic",
+      "base_url": "https://api.synthetic.new/openai/v1",
+      "source": "models.dev",
+      "auth_env": "SYNTHETIC_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://synthetic.new/pricing"
+    },
+    {
+      "name": "hpc-ai",
+      "base_url": "https://api.hpc-ai.com/inference/v1",
+      "source": "models.dev",
+      "auth_env": "HPC_AI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.hpc-ai.com/doc/docs/quickstart/"
+    },
+    {
+      "name": "modelscope",
+      "base_url": "https://api-inference.modelscope.cn/v1",
+      "source": "models.dev",
+      "auth_env": "MODELSCOPE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+    },
+    {
+      "name": "bee",
+      "base_url": "https://api.bee.heossi.com/bee",
+      "source": "models.dev",
+      "auth_env": "BEE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://bee.heossi.com/docs/sdks"
+    },
+    {
+      "name": "poe",
+      "base_url": "https://api.poe.com/v1",
+      "source": "models.dev",
+      "auth_env": "POE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://creator.poe.com/docs/external-applications/openai-compatible-api"
+    },
+    {
+      "name": "cheapaimodel",
+      "base_url": "https://api.cheapaimodel.ai/v1",
+      "source": "models.dev",
+      "auth_env": "CHEAPAIMODEL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cheapaimodel.ai/docs"
+    },
+    {
+      "name": "baseten",
+      "base_url": "https://inference.baseten.co/v1",
+      "source": "models.dev",
+      "auth_env": "BASETEN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.baseten.co/inference/model-apis/overview"
+    },
+    {
+      "name": "klavo",
+      "base_url": "https://api.klavo.ru/v1",
+      "source": "models.dev",
+      "auth_env": "KLAVO_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://ai.klavo.ru/docs"
+    },
+    {
+      "name": "inference",
+      "base_url": "https://api.inference.net/v1",
+      "source": "models.dev",
+      "auth_env": "INFERENCE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://inference.net/models/"
+    },
+    {
+      "name": "nearai",
+      "base_url": "https://cloud-api.near.ai/v1",
+      "source": "models.dev",
+      "auth_env": "NEARAI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.near.ai/"
+    },
+    {
+      "name": "logits",
+      "base_url": "https://api.logits.com/v1",
+      "source": "models.dev",
+      "auth_env": "LOGITS_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://logits.com/docs"
+    },
+    {
+      "name": "alibaba-token-plan",
+      "base_url": "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1",
+      "source": "models.dev",
+      "auth_env": "ALIBABA_TOKEN_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+    },
+    {
+      "name": "qihang-ai",
+      "base_url": "https://api.qhaigc.net/v1",
+      "source": "models.dev",
+      "auth_env": "QIHANG_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.qhaigc.net/docs"
+    },
+    {
+      "name": "modal",
+      "base_url": "https://inference.us-west.modal.direct/v1",
+      "source": "models.dev",
+      "auth_env": "MODAL_PROXY_TOKEN",
+      "adapter": "openai-chat",
+      "doc": "https://modal.com/docs/guide/endpoints"
+    },
+    {
+      "name": "respan",
+      "base_url": "https://gateway.respan.ai/v1",
+      "source": "models.dev",
+      "auth_env": "RESPAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://respan.ai/docs/gateway/overview"
+    },
+    {
+      "name": "alibaba-coding-plan",
+      "base_url": "https://coding-intl.dashscope.aliyuncs.com/v1",
+      "source": "models.dev",
+      "auth_env": "ALIBABA_CODING_PLAN_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://www.alibabacloud.com/help/en/model-studio/coding-plan"
+    },
+    {
+      "name": "liquid",
+      "base_url": "https://router.inference.ai.exchange/v1",
+      "source": "models.dev",
+      "auth_env": "LIQUID_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://liquidinference.ai/docs"
+    },
+    {
+      "name": "meganova",
+      "base_url": "https://api.meganova.ai/v1",
+      "source": "models.dev",
+      "auth_env": "MEGANOVA_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://docs.meganova.ai"
+    },
+    {
+      "name": "kenari",
+      "base_url": "https://kenari.id/v1",
+      "source": "models.dev",
+      "auth_env": "KENARI_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://kenari.id/docs"
+    },
+    {
+      "name": "longcat",
+      "base_url": "https://api.longcat.chat/openai",
+      "source": "models.dev",
+      "auth_env": "LONGCAT_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://longcat.chat/platform/docs/"
+    },
+    {
+      "name": "submodel",
+      "base_url": "https://llm.submodel.ai/v1",
+      "source": "models.dev",
+      "auth_env": "SUBMODEL_INSTAGEN_ACCESS_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://submodel.gitbook.io"
+    },
+    {
+      "name": "klokintegration",
+      "base_url": "https://api-gw.klok.ipaas.se/proxy/kloker-key/v1",
+      "source": "models.dev",
+      "auth_env": "KLOKINTEGRATION_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://klokintegration.se/docs/ai-api"
+    },
+    {
+      "name": "cloudcode",
+      "base_url": "https://api.cloudcode.one/v1",
+      "source": "models.dev",
+      "auth_env": "CLOUDCODE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cloudcode.one"
+    },
+    {
+      "name": "tencent-tokenhub",
+      "base_url": "https://tokenhub.tencentmaas.com/v1",
+      "source": "models.dev",
+      "auth_env": "TENCENT_TOKENHUB_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://cloud.tencent.com/document/product/1823/130050"
+    },
+    {
+      "name": "confidential-ai",
+      "base_url": "https://api.confidential.ai/v1",
+      "source": "models.dev",
+      "auth_env": "CONFIDENTIAL_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://confidential.ai/docs/inference-api/get-started"
+    },
+    {
+      "name": "thinkingmachines",
+      "base_url": "https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api/v1",
+      "source": "models.dev",
+      "auth_env": "TINKER_API_KEY",
+      "adapter": "anthropic-messages",
+      "doc": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/"
+    },
+    {
+      "name": "io-net",
+      "base_url": "https://api.intelligence.io.solutions/api/v1",
+      "source": "models.dev",
+      "auth_env": "IOINTELLIGENCE_API_KEY",
+      "adapter": "openai-chat",
+      "doc": "https://io.net/docs/guides/intelligence/io-intelligence"
+    }
+  ]
+}

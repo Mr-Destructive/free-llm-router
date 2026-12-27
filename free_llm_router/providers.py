@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
 import re
 import time
 import uuid
@@ -16,6 +15,11 @@ from .models import ChatRequest
 
 class ProviderError(RuntimeError):
     """A provider did not produce a usable completion."""
+
+    def __init__(self, message: str = "", *, status: int = 0, rate_limited: bool = False) -> None:
+        super().__init__(message)
+        self.status = status
+        self.rate_limited = rate_limited
 
 
 def _plain_content(content: Any) -> str:
@@ -56,6 +60,8 @@ class Provider:
     name: str
     default_model: str
     smartness: int = 0
+    # False for a provider whose 429s must not cool it down for everyone else.
+    shared: bool = True
 
     async def complete(self, request: ChatRequest, model: str | None = None) -> Completion:
         raise NotImplementedError
@@ -74,228 +80,6 @@ class Provider:
         except Exception as error:
             latency = (time.monotonic() - start) * 1000
             return False, latency, "", str(error)
-
-
-class OpenAICompatibleProvider(Provider):
-    endpoint: str
-    api_key: str | None = None
-    env_key: str | None = None
-    user_agent: str | None = None
-
-    def __init__(self) -> None:
-        if self.env_key:
-            self.api_key = os.getenv(self.env_key)
-
-    async def complete(self, request: ChatRequest, model: str | None = None) -> Completion:
-        headers = {"Content-Type": "application/json"}
-        if self.api_key:
-            headers["Authorization"] = f"Bearer {self.api_key}"
-        if self.user_agent:
-            headers["User-Agent"] = self.user_agent
-        body: dict[str, Any] = {
-            "model": model or self.default_model,
-            "messages": _messages(request),
-            "stream": False,
-        }
-        if request.temperature is not None:
-            body["temperature"] = request.temperature
-        if request.max_tokens is not None:
-            body["max_tokens"] = request.max_tokens
-        try:
-            async with httpx.AsyncClient(timeout=90) as client:
-                response = await client.post(self.endpoint, headers=headers, json=body)
-            response.raise_for_status()
-            payload = response.json()
-            content = self._response_content(payload)
-        except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as error:
-            raise ProviderError(f"{self.name} failed: {error}") from error
-        if not content:
-            raise ProviderError(f"{self.name} returned an empty completion")
-        return Completion(str(content), str(payload.get("model", body["model"])), self.name)
-
-    def _response_content(self, payload: dict[str, Any]) -> str:
-        """Extract the assistant's answer, falling back to its reasoning.
-
-        Some backends (Kilo's nemotron/oss routes, OVH's gpt-oss) stream the
-        thinking chain in ``message.reasoning`` while ``content`` stays null;
-        accept that rather than declaring an empty completion.
-        """
-        message = payload["choices"][0]["message"]
-        content = message.get("content")
-        if content:
-            return _plain_content(content)
-        return _plain_content(message.get("reasoning", ""))
-
-
-class GroqProvider(OpenAICompatibleProvider):
-    name = "groq"
-    endpoint = "https://api.groq.com/openai/v1/chat/completions"
-    default_model = "llama-3.3-70b-versatile"
-    env_key = "GROQ_API_KEY"
-    smartness = 40
-
-
-class OpenRouterProvider(OpenAICompatibleProvider):
-    name = "openrouter"
-    endpoint = "https://openrouter.ai/api/v1/chat/completions"
-    default_model = "deepseek/deepseek-chat:free"
-    env_key = "OPENROUTER_API_KEY"
-    smartness = 60
-
-
-class MistralProvider(OpenAICompatibleProvider):
-    name = "mistral"
-    endpoint = "https://api.mistral.ai/v1/chat/completions"
-    default_model = "open-mistral-nemo"
-    env_key = "MISTRAL_API_KEY"
-    smartness = 20
-
-
-class CloudflareProvider(OpenAICompatibleProvider):
-    name = "cloudflare"
-    endpoint = (
-        "https://api.cloudflare.com/client/v4/accounts/"
-        f"{os.getenv('CLOUDFLARE_ACCOUNT_ID', '')}/ai/v1/chat/completions"
-    )
-    default_model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-    env_key = "CLOUDFLARE_API_TOKEN"
-    smartness = 30
-
-
-class ZenProvider(OpenAICompatibleProvider):
-    """opencode's anonymous free tier.
-
-    ``https://opencode.ai/zen/v1`` serves free models to anyone presenting
-    ``Authorization: Bearer public`` and opencode's User-Agent. Each model is a
-    distinct free quota bucket, so the provider tries them in order and moves on
-    when one is saturated or down.
-    """
-    name = "zen"
-    endpoint = "https://opencode.ai/zen/v1/chat/completions"
-    default_model = "big-pickle"
-    # Tried in order until one returns (the free tier is per-model rate-limited).
-    fallback_models = [
-        "big-pickle",
-        "mimo-v2.5-free",
-        "nemotron-3.5-lightning-free",
-    ]
-    api_key = "public"  # anonymous bearer token
-    user_agent = "opencode/1.2.31"
-    smartness = 70
-    env_key = None
-
-    async def complete(self, request: ChatRequest, model: str | None = None) -> Completion:
-        models = [model] if model else [*self.fallback_models]
-        last_error: Exception | None = None
-        for candidate in models:
-            try:
-                completion = await super().complete(request, candidate)
-                if completion.content:
-                    return completion
-            except ProviderError as error:
-                last_error = error
-            await asyncio.sleep(0.2)
-        raise ProviderError(f"zen failed: {last_error}") from last_error
-
-
-class KiloProvider(OpenAICompatibleProvider):
-    """Kilo.ai's gateway, which serves OpenRouter-style ``:free`` models anonymously.
-
-    No API key is required for ``:free`` routes at ``api.kilo.ai/api/gateway``.
-    Each model is a separate free quota bucket, so alternate through
-    ``fallback_models`` when one is saturated or transiently unavailable.
-    """
-    name = "kilo"
-    endpoint = "https://api.kilo.ai/api/gateway/v1/chat/completions"
-    default_model = "minimax/minimax-m3:free"
-    fallback_models = [
-        "minimax/minimax-m3:free",
-        "poolside/laguna-s-2.1:free",
-        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "kilo-auto/small",
-        "nvidia/nemotron-3-super-120b-a12b:free",
-        "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "liquid/lfm-2.5-2.6b:free",
-    ]
-    smartness = 75
-    env_key = None
-
-    async def complete(self, request: ChatRequest, model: str | None = None) -> Completion:
-        models = [model] if model else [*self.fallback_models]
-        last_error: Exception | None = None
-        for candidate in models:
-            try:
-                completion = await super().complete(request, candidate)
-                if completion.content:
-                    return completion
-            except ProviderError as error:
-                last_error = error
-            await asyncio.sleep(0.2)
-        raise ProviderError(f"kilo failed: {last_error}") from last_error
-
-
-class OVHProvider(OpenAICompatibleProvider):
-    """OVHcloud AI Endpoints' anonymous free tier.
-
-    ``https://oai.endpoints.kepler.ai.cloud.ovh.net`` serves the open-weight
-    models listed under ``/v1/models`` to unauthenticated callers at ~2 RPM
-    per model from a shared pool (often 429 under load), so it sits low in the
-    fallback order and tries a couple of models before giving up.
-    """
-    name = "ovh"
-    endpoint = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions"
-    default_model = "gpt-oss-20b"
-    fallback_models = ["gpt-oss-20b", "gpt-oss-120b", "Qwen3-32B", "Qwen3.5-9B"]
-    smartness = 55
-    env_key = None
-
-    async def complete(self, request: ChatRequest, model: str | None = None) -> Completion:
-        models = [model] if model else [*self.fallback_models]
-        last_error: Exception | None = None
-        for candidate in models:
-            try:
-                completion = await super().complete(request, candidate)
-                if completion.content:
-                    return completion
-            except ProviderError as error:
-                last_error = error
-            await asyncio.sleep(0.3)
-        raise ProviderError(f"ovh failed: {last_error}") from last_error
-
-
-class LLM7Provider(OpenAICompatibleProvider):
-    """LLM7.io's anonymous ``turbo`` tier.
-
-    ``https://api.llm7.io/v1`` serves a small set of chat models with no API
-    key or signup. The free tier is per-model rate-limited (429s), so this
-    provider cycles through its models before giving up. Models with strong
-    reasoning output the answer in ``content`` after a ``reasoning_content``
-    preface, which the base class already handles.
-    """
-    name = "llm7"
-    endpoint = "https://api.llm7.io/v1/chat/completions"
-    default_model = "minimax-m2.7"
-    fallback_models = [
-        "minimax-m2.7",
-        "gpt-oss",
-        "mistral-Nemo-Instruct-2407",
-        "codestral-latest",
-    ]
-    smartness = 50
-    env_key = None
-
-    async def complete(self, request: ChatRequest, model: str | None = None) -> Completion:
-        models = [model] if model else [*self.fallback_models]
-        last_error: Exception | None = None
-        for candidate in models:
-            try:
-                completion = await super().complete(request, candidate)
-                if completion.content:
-                    return completion
-            except ProviderError as error:
-                last_error = error
-            await asyncio.sleep(0.2)
-        raise ProviderError(f"llm7 failed: {last_error}") from last_error
 
 
 def _clean_repeated(raw: str) -> str:
@@ -483,30 +267,13 @@ class GeminiProvider(Provider):
         raise ProviderError(f"gemini failed: {last_error}") from last_error
 
 
-def _free_api_key_provider_classes() -> list[type[Provider]]:
-    return [
-        GroqProvider,
-        OpenRouterProvider,
-        MistralProvider,
-        CloudflareProvider,
-    ]
-
-
 def configured_providers() -> list[Provider]:
-    """Providers enabled without a survey.
+    """Gemini's anonymous web endpoint (code: a reverse-engineered handshake) plus
+    every usable entry in registry/providers.json (data: declarative adapters).
+    Env-key entries join only when their variable is set."""
+    from .registry import registry_providers
 
-    Gemini, Kilo's anonymous gateway, opencode's Zen free tier, OVHcloud's
-    anonymous endpoints, and LLM7's anonymous turbo tier are always available
-    (no login, no key). The free-tier API-key providers are only enabled when
-    their environment variable is set, so the router can fall back to them if
-    the anonymous providers are throttled or blocked.
-    """
-    providers: list[Provider] = [GeminiProvider(), KiloProvider(), ZenProvider(), OVHProvider(), LLM7Provider()]
-    for provider_cls in _free_api_key_provider_classes():
-        instance = provider_cls()
-        if instance.api_key:
-            providers.append(instance)
-    return providers
+    return [GeminiProvider(), *registry_providers()]
 
 
 def sorted_providers(providers: list[Provider]) -> list[Provider]:

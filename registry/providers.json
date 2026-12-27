@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "about": "Endpoints the router may call, as declarative adapters (see free_llm_router/adapters.py). Kept current by scripts/discover.py (daily workflow); safe to edit by hand. adapter: a preset (openai-chat, anthropic-messages, gemini, ollama-chat, cohere-v2, text-get) or \"template\" with a full template. status: active | busy | disabled | candidate. auth: \"none\", {\"env\": \"VAR\"} or {\"bearer\": \"literal\"}. ${VAR} in base_url is filled from the environment. \"pin_models\": true stops discovery from rewriting models.",
+  "providers": [
+    {
+      "name": "kilo",
+      "base_url": "https://api.kilo.ai/api/gateway/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "kilo-auto/small",
+        "minimax/minimax-m3:free",
+        "poolside/laguna-s-2.1:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "nvidia/nemotron-3-super-120b-a12b:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "liquid/lfm-3-1.7b:free",
+        "~recursive/flint-latest:free"
+      ],
+      "smartness": 75,
+      "auth": "none",
+      "status": "active",
+      "source": "seed"
+    },
+    {
+      "name": "zen",
+      "base_url": "https://opencode.ai/zen/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "big-pickle",
+        "mimo-v2.5-free",
+        "nemotron-3.5-lightning-free",
+        "deepseek-v4.1-flash-free"
+      ],
+      "smartness": 70,
+      "auth": {
+        "bearer": "public"
+      },
+      "headers": {
+        "User-Agent": "opencode/1.2.31"
+      },
+      "status": "busy",
+      "source": "seed"
+    },
+    {
+      "name": "ovh",
+      "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "Qwen3.8-27B",
+        "gpt-oss-120b",
+        "qwen3.6-35b-a3b",
+        "gpt-oss-20b"
+      ],
+      "smartness": 55,
+      "auth": "none",
+      "status": "active",
+      "source": "seed",
+      "note": "Shared anonymous pool, about 2 requests a minute per model."
+    },
+    {
+      "name": "llm7",
+      "base_url": "https://api.llm7.io/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "minimax-m2.7",
+        "gpt-oss",
+        "mistral-Nemo-Instruct-2407",
+        "codestral-latest"
+      ],
+      "smartness": 50,
+      "auth": "none",
+      "status": "busy",
+      "source": "seed"
+    },
+    {
+      "name": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "deepseek/deepseek-chat:free"
+      ],
+      "smartness": 60,
+      "auth": {
+        "env": "OPENROUTER_API_KEY"
+      },
+      "status": "active",
+      "source": "seed"
+    },
+    {
+      "name": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "llama-3.3-70b-versatile"
+      ],
+      "smartness": 40,
+      "auth": {
+        "env": "GROQ_API_KEY"
+      },
+      "status": "active",
+      "source": "seed"
+    },
+    {
+      "name": "cloudflare",
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      ],
+      "smartness": 30,
+      "auth": {
+        "env": "CLOUDFLARE_API_TOKEN"
+      },
+      "status": "active",
+      "source": "seed"
+    },
+    {
+      "name": "mistral",
+      "base_url": "https://api.mistral.ai/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "open-mistral-nemo"
+      ],
+      "smartness": 20,
+      "auth": {
+        "env": "MISTRAL_API_KEY"
+      },
+      "status": "active",
+      "source": "seed"
+    },
+    {
+      "name": "pollinations",
+      "base_url": "https://text.pollinations.ai",
+      "adapter": "text-get",
+      "models": [
+        "openai"
+      ],
+      "smartness": 20,
+      "auth": "none",
+      "status": "active",
+      "source": "discovered"
+    },
+    {
+      "name": "echo",
+      "base_url": "https://echo.tracerml.ai/v1",
+      "adapter": "openai-chat",
+      "models": [
+        "echo"
+      ],
+      "smartness": 20,
+      "auth": "none",
+      "status": "active",
+      "source": "discovered"
+    }
+  ]
+}

@@ -13,24 +13,12 @@ python -m venv .venv
 .venv/bin/free-llm-router
 ```
 
-The server listens on `http://127.0.0.1:8787`. Five anonymous providers are
-enabled by default and need **no login and no API key**:
-
-- **Gemini** — Google's anonymous web endpoint
-- **Kilo** — Kilo.ai's gateway (`api.kilo.ai/api/gateway`, OpenAI-compatible),
-  which serves OpenRouter-style `:free` models anonymously (e.g.
-  `minimax/minimax-m3:free`, `poolside/laguna-s-2.1:free`) with automatic
-  per-model failover.
-- **Zen** — opencode's free tier (`opencode.ai/zen/v1`, `Bearer public`), which
-  exposes multiple free models (`big-pickle`, `mimo-v2.5-free`,
-  `nemotron-3.5-lightning-free`) with automatic per-model failover.
-- **OVH** — OVHcloud AI Endpoints' anonymous tier (`oai.endpoints.kepler.ai.cloud.ovh.net`,
-  OpenAI-compatible; shared pool rate-limited to roughly 2 RPM per model, so it
-  sits low in the fallback order and tries `gpt-oss-20b` → `gpt-oss-120b` →
-  `Qwen3-32B` → `Qwen3.5-9B`).
-- **LLM7** — LLM7.io's anonymous `turbo` tier (`api.llm7.io/v1`,
-  OpenAI-compatible; no signup), trying `minimax-m2.7` → `gpt-oss` →
-  `mistral-Nemo-Instruct-2407` → `codestral-latest`.
+The server listens on `http://127.0.0.1:8787`. Providers come from
+**`registry/providers.json`**, a data file the daily discovery workflow keeps
+current, plus Gemini's anonymous web endpoint. Today the ones that need **no
+login and no API key** are Gemini, Kilo (OpenRouter-style `:free` models),
+Zen (opencode's free tier), OVH AI Endpoints, LLM7 and Pollinations, each
+failing over across its own free models.
 
 ```bash
 curl http://127.0.0.1:8787/v1/chat/completions \
@@ -50,36 +38,76 @@ reply = client.chat.completions.create(
 print(reply.choices[0].message.content)
 ```
 
-## Providers
+## Providers: a registry of declarative adapters
 
-| Provider | Auth needed | How it works | Enabled by default |
-|---|---|---|---|
-| **Gemini** (smartest) | None | Reverses the anonymous browser handshake of `gemini.google.com` (the `_reqid`/`f.sid` query params plus the `x-goog-ext-*` JSPB headers with fresh random UUIDs). No API key, no login, no cookies. | ✅ Yes |
-| **Kilo** | None | OpenAI-compatible gateway at `api.kilo.ai/api/gateway/v1`, serving OpenRouter-style `:free` models (`minimax/minimax-m3:free`, `poolside/laguna-s-2.1:free`, tensor/ultra from Nvidia…) with no API key. Each model is a separate, often busy quota bucket, so the provider fails over between them. | ✅ Yes |
-| **Zen** (opencode free tier) | None | OpenAI-compatible endpoint at `opencode.ai/zen/v1` presented as `Bearer public` with opencode's User-Agent. Tries several free models and fails over between them. | ✅ Yes |
-| **OVH** | None | OVHcloud AI Endpoints' anonymous tier at `oai.endpoints.kepler.ai.cloud.ovh.net` (OpenAI-compatible). Shared free pool, ~2 RPM per model, many 429s; used as a low-priority fallback. | ✅ Yes |
-| **LLM7** | None | LLM7.io's anonymous `turbo` tier at `api.llm7.io/v1` (OpenAI-compatible, no signup). Per-model rate limits; fails over across its free models. | ✅ Yes |
-| Groq | Free API key (`GROQ_API_KEY`) | Official OpenAI-compatible free tier | Via env key |
-| OpenRouter | Free API key (`OPENROUTER_API_KEY`) | `:free` model endpoints | Via env key |
-| Mistral | Free API key (`MISTRAL_API_KEY`) | Experiment tier | Via env key |
-| Cloudflare | Free API token (`CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`) | Workers AI free tier | Via env key |
+Every provider except Gemini web is one JSON entry in `registry/providers.json`:
 
-The router tries providers from **smartest to weakest**. Set an env key to opt a
-provider in as a fallback:
-
-```bash
-export GROQ_API_KEY=...
-export OPENROUTER_API_KEY=...
-.venv/bin/free-llm-router
+```json
+{
+  "name": "zen",
+  "base_url": "https://opencode.ai/zen/v1",
+  "adapter": "openai-chat",
+  "models": ["big-pickle", "mimo-v2.5-free", "nemotron-3.5-lightning-free"],
+  "smartness": 70,
+  "auth": {"bearer": "public"},
+  "headers": {"User-Agent": "opencode/1.2.31"},
+  "status": "active"
+}
 ```
+
+- **`adapter`** says how to talk to the API. It is either a preset —
+  `openai-chat`, `anthropic-messages`, `gemini`, `ollama-chat`, `cohere-v2`,
+  `text-get` — or `"template"` with a full template. Presets are templates too,
+  and an entry can override parts of one.
+- **`auth`**: `"none"`, `{"bearer": "literal"}` or `{"env": "VAR"}`. An env entry
+  is used only where that variable is set. `${VAR}` in `base_url` is filled
+  from the environment (Cloudflare's account id).
+- **`status`**: `active` and `busy` are used; `disabled` and `candidate` are not.
+  `"pin_models": true` stops discovery from rewriting an entry's models.
+- `python -m free_llm_router.registry --validate` checks the file. At runtime a
+  bad entry is skipped, never fatal.
+
+### Templates: new APIs without new code
+
+An API that fits no preset is described, not coded:
+
+```json
+{
+  "adapter": "template",
+  "template": {
+    "method": "POST",
+    "path": "/generate",
+    "auth_header": {"name": "x-key", "format": "{key}"},
+    "body": {"model": "{{model}}", "input": "{{prompt}}", "limit": "{{max_tokens|512}}"},
+    "response": {"content_path": ["output.text"], "model_path": "model"}
+  }
+}
+```
+
+Placeholders: `{{messages}}`, `{{chat_messages}}` (no system), `{{system}}`,
+`{{gemini_contents}}`, `{{gemini_system}}`, `{{prompt}}`, `{{prompt_url}}`,
+`{{model}}`, `{{temperature}}`, `{{max_tokens}}`. A string that is exactly one
+placeholder becomes the value itself (lists stay lists); a missing value is
+dropped from the body; `|default` fills in.
+
+One engine (`free_llm_router/adapters.py`) interprets every spec, so no
+generated code ever runs.
+
+Safety rules, enforced on every spec:
+- the path must be relative to the entry's https `base_url`
+- only the known placeholders are allowed
+- credentials go only through `auth`/`auth_header`
+- redirects are not followed
+- responses are capped at 4 MiB
 
 ## Model routing
 
-- `model: "auto"` — try every enabled provider from smartest to weakest.
-- `model: "provider:model"` — use one provider (and optionally a specific model).
-- `GET /v1/models` and `GET /healthz` show what is enabled.
-- `stream: true` returns valid OpenAI Server-Sent Events.
-- `POST /v1/chat/completions`, `GET /v1/models`, `GET /healthz` are the full API.
+- `model: "auto"` (or any unknown name): every enabled provider, smartest first.
+- `model: "<provider>"` or `"<provider>:<model>"`: pin one, e.g.
+  `kilo:poolside/laguna-s-2.1:free`.
+- A shared provider that returns 429 is skipped for 60 seconds.
+- `GET /v1/models` and `GET /healthz` show what is enabled; `stream: true`
+  returns OpenAI Server-Sent Events.
 
 ## How the Gemini adapter works
 
@@ -119,34 +147,54 @@ or blocked, the API-key providers kick in automatically.
   expect a free API-key signup; Gemini, Kilo, Zen, OVH and LLM7 alone need
   nothing.
 
-## Health checks & provider discovery
+## Discovery: the registry maintains itself
 
-Each provider exposes a lightweight `probe()` that sends a "What is 2+2?" prompt
-and reports whether it is alive, its latency, and the model it answered with.
-`probe_providers()` runs all configured providers concurrently:
+`scripts/discover.py`, run daily by `.github/workflows/discover.yml`, does
+three things:
 
-```python
-from free_llm_router.providers import configured_providers, probe_providers
-import asyncio
+1. **Re-verifies every registry entry.** A model counts only if it answers
+   "What is 17 + 25?" with 42.
+2. **Grows its own candidate list** from the [models.dev](https://models.dev)
+   catalog: about 300 providers with base URLs, key env names and SDK types.
+   It also keeps the seeds in `registry/candidates.json`, which covers
+   OpenRouter, Groq, Cerebras, Together, DeepInfra, NVIDIA, DeepSeek, Moonshot,
+   DashScope, Zhipu, SiliconFlow, MiniMax, Anthropic, Google, Cohere, Ollama,
+   Pollinations and more.
+3. **Detects the adapter for each candidate.** It uses the candidate's hint,
+   then the catalog's SDK type, then probes the presets in order. It then lists
+   models, ranks them (free ones first without a key) and verifies the best.
 
-results = asyncio.run(probe_providers(configured_providers()))
-for r in results:
-    print(f"{r.name}: {'OK' if r.alive else 'DEAD'} ({r.latency_ms:.0f}ms)")
-```
+**Self-healing rules:**
 
-### Discovery script
+| Event | Effect |
+|---|---|
+| Passes | `active` |
+| 429 | `busy`: still used, never counted as a failure |
+| 5 failing runs in a row | `disabled` (never deleted; a later pass revives it) |
+| A model fails hard 3 runs in a row | dropped from the entry |
+| Working endpoint not in the registry | added, with its detected adapter |
+| Provider moved to the URL the catalog now lists | moved, registry entries included |
 
-`scripts/discover_providers.py` probes every resident provider plus candidate
-anonymous endpoints (AI Horde, Ollama Cloud, Pollinations, Perplexity, ...) and
-writes `reports/provider-status.json` and `reports/provider-status.md`. It exits
-with code 1 if any resident provider is dead.
+**Drafting adapters for unknown APIs** (`--draft-unknown`, on in the
+workflow):
+- **When:** a host answers but fits no preset.
+- **Draft:** discovery fetches the provider's documentation page and asks the
+  router's own LLMs to write a template spec.
+- **Checks:** the spec is validated and live-tested.
+- **Review:** the workflow opens a **pull request** with it.
+- **Why a PR:** documentation pages are untrusted input, so a drafted spec
+  never activates on its own.
+
+The workflow commits only real changes (registry, candidates, failure
+streaks); a healthy day makes no commit.
+
+**Secrets:** these are optional and listed explicitly in the workflow. Each
+key is sent only to its own provider's base URL. To scan a provider the report
+lists under "Need a key", add its secret to the repo and a line under the
+Discover step.
 
 ```bash
-python scripts/discover_providers.py
+python scripts/discover.py --dry-run          # report only
+python scripts/discover.py --only kilo,zen    # a few names
+python scripts/discover.py --draft-unknown    # also draft templates
 ```
-
-A GitHub Actions workflow (`.github/workflows/discover.yml`) runs this every
-Monday on a cron schedule (and can be triggered manually via
-*wokflow_dispatch*), committing the refreshed report to the repo so you always
-have an up-to-date record and are alerted when a resident provider breaks or a
-new anonymous endpoint shows up.

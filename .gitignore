@@ -13,3 +13,6 @@ build/
 
 # Logs
 *.log
+
+# Discovery drafts become a pull request, never a direct commit
+registry/drafts.json

@@ -3,16 +3,17 @@ import pytest
 from free_llm_router.models import ChatRequest
 from free_llm_router.providers import (
     Completion,
-    KiloProvider,
-    LLM7Provider,
-    OVHProvider,
     Provider,
     ProviderError,
-    ZenProvider,
     _clean_repeated,
     configured_providers,
     sorted_providers,
 )
+from free_llm_router.registry import load_registry
+
+
+def registry_entry(name):
+    return next(e for e in load_registry()["providers"] if e["name"] == name)
 from free_llm_router.router import LLMRouter
 
 
@@ -99,27 +100,16 @@ def test_configured_providers_include_anonymous_backbone():
     assert names >= {"gemini", "zen", "kilo", "ovh", "llm7"}
 
 
-def test_zen_model_order_prefers_primary_fallback():
-    provider = ZenProvider()
-    assert provider.fallback_models[0] == "big-pickle"
+def test_zen_uses_public_bearer_and_opencode_agent():
+    entry = registry_entry("zen")
+    assert entry["auth"] == {"bearer": "public"} and entry["headers"]["User-Agent"].startswith("opencode/")
+    assert entry["models"][0] == "big-pickle"
 
 
-def test_kilo_uses_anonymous_gateway():
-    provider = KiloProvider()
-    assert provider.api_key is None
-    assert provider.fallback_models[0] == "minimax/minimax-m3:free"
-
-
-def test_ovh_uses_anonymous_endpoints():
-    provider = OVHProvider()
-    assert provider.api_key is None
-    assert provider.fallback_models[0] == "gpt-oss-20b"
-
-
-def test_llm7_uses_anonymous_turbo_tier():
-    provider = LLM7Provider()
-    assert provider.api_key is None
-    assert provider.fallback_models[0] == "minimax-m2.7"
+@pytest.mark.parametrize("name", ["kilo", "ovh", "llm7"])
+def test_anonymous_entries_need_no_key(name):
+    entry = registry_entry(name)
+    assert entry["auth"] == "none" and entry["adapter"] == "openai-chat" and entry["models"]
 
 
 @pytest.mark.asyncio

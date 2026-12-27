@@ -1,0 +1,12 @@
+{
+  "fail_streak": {},
+  "model_fail_streak": {
+    "kilo": {
+      "minimax/minimax-m3:free": 1,
+      "poolside/laguna-s-2.1:free": 1,
+      "google/gemma-4-26b-a4b-it:free": 1,
+      "nvidia/nemotron-3-super-120b-a12b:free": 1,
+      "nvidia/nemotron-3-ultra-550b-a55b:free": 1
+    }
+  }
+}
