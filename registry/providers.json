@@ -8,13 +8,10 @@
       "adapter": "openai-chat",
       "models": [
         "kilo-auto/small",
-        "minimax/minimax-m3:free",
-        "poolside/laguna-s-2.1:free",
-        "google/gemma-4-26b-a4b-it:free",
-        "nvidia/nemotron-3-super-120b-a12b:free",
-        "nvidia/nemotron-3-ultra-550b-a55b:free",
         "liquid/lfm-3-1.7b:free",
-        "~recursive/flint-latest:free"
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "particle-ai/particle-1:free"
       ],
       "smartness": 75,
       "auth": "none",
@@ -48,8 +45,8 @@
       "models": [
         "Qwen3.8-27B",
         "gpt-oss-120b",
-        "qwen3.6-35b-a3b",
         "gpt-oss-20b",
+        "qwen3.6-35b-a3b",
         "Qwen3.5-397B-A17B",
         "Qwen3.6-27B",
         "Qwen3.5-9B"
