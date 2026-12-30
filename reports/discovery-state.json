@@ -1,4 +1,6 @@
 {
-  "fail_streak": {},
+  "fail_streak": {
+    "pollinations": 1
+  },
   "model_fail_streak": {}
 }
