@@ -17,11 +17,46 @@ def reg(*entries):
     return {"providers": [copy.deepcopy(e) for e in entries]}
 
 
-def test_rate_limits_never_drop_or_disable():
+def test_rate_limits_alone_never_drop_models_or_count_as_failures():
     r, state = reg(ENTRY), {}
-    for _ in range(10):
+    for _ in range(discover.BUSY_DISABLE_AFTER - 1):
         merge(r, state, [EntryResult("kilo", busy=True)], [])
     assert r["providers"][0]["models"] == ["a", "b", "c"] and r["providers"][0]["status"] == "busy"
+    assert "kilo" not in state["fail_streak"]
+
+
+def test_permanently_busy_provider_is_disabled_then_revived():
+    r, state = reg(ENTRY), {}
+    for _ in range(discover.BUSY_DISABLE_AFTER):
+        merge(r, state, [EntryResult("kilo", busy=True)], [])
+    assert r["providers"][0]["status"] == "disabled"
+    assert r["providers"][0]["models"] == ["a", "b", "c"]  # kept for revival
+    merge(r, state, [EntryResult("kilo", ok_models=["a"])], [])
+    assert r["providers"][0]["status"] == "active" and "kilo" not in state["busy_streak"]
+
+
+def test_busy_streak_resets_when_provider_answers():
+    r, state = reg(ENTRY), {}
+    for _ in range(discover.BUSY_DISABLE_AFTER - 1):
+        merge(r, state, [EntryResult("kilo", busy=True)], [])
+    merge(r, state, [EntryResult("kilo", ok_models=["a"])], [])
+    for _ in range(discover.BUSY_DISABLE_AFTER - 1):
+        merge(r, state, [EntryResult("kilo", busy=True)], [])
+    assert r["providers"][0]["status"] == "busy"
+
+
+def test_dead_models_pruned_while_provider_is_busy():
+    r, state = reg(ENTRY), {}
+    for _ in range(discover.DROP_MODEL_AFTER):
+        merge(r, state, [EntryResult("kilo", busy=True, hard_failed=["a", "c"])], [])
+    assert r["providers"][0]["models"] == ["b"]
+
+
+def test_last_model_never_dropped():
+    r, state = reg(ENTRY), {}
+    for _ in range(discover.DROP_MODEL_AFTER + 2):
+        merge(r, state, [EntryResult("kilo", busy=True, hard_failed=["a", "b", "c"])], [])
+    assert r["providers"][0]["models"] == ["a", "b", "c"]
 
 
 def test_disable_after_streak_then_revive():

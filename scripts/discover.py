@@ -13,8 +13,9 @@ Quality gate
 
 Merge rules
   pass → active; 429 → busy (not a failure); 5 failing runs → disabled (never
-  deleted; a later pass revives it); a model failing hard 3 runs in a row is
-  dropped; new working endpoints are added; a provider that moved to the URL
+  deleted; a later pass revives it); busy for 7 runs in a row → disabled too;
+  a model failing hard 3 runs in a row is dropped, even while its provider is
+  busy, but the last model of an entry is never dropped; new working endpoints are added; a provider that moved to the URL
   the catalog now lists is moved, registry entries included.
 
 Drafting (--draft-unknown)
@@ -59,6 +60,7 @@ STATE = ROOT / "reports" / "discovery-state.json"
 REPORT = ROOT / "reports" / "discovery.md"
 
 DISABLE_AFTER = 5
+BUSY_DISABLE_AFTER = 7  # a provider that only ever answers 429 is effectively dead
 DROP_MODEL_AFTER = 3
 MAX_CHAT_PROBES = 6
 KEEP_MODELS = 4
@@ -353,6 +355,27 @@ def merge(registry: dict[str, Any], state: dict[str, Any], entries: list[EntryRe
     by_name = {e["name"]: e for e in providers}
     streaks: dict[str, int] = state.setdefault("fail_streak", {})
     model_streaks: dict[str, dict[str, int]] = state.setdefault("model_fail_streak", {})
+    busy_streaks: dict[str, int] = state.setdefault("busy_streak", {})
+
+    def prune_models(entry: dict[str, Any], result: EntryResult) -> None:
+        if entry.get("pin_models"):
+            return
+        counts = model_streaks.setdefault(result.name, {})
+        for model in result.ok_models:
+            counts.pop(model, None)
+        for model in result.hard_failed:
+            counts[model] = counts.get(model, 0) + 1
+        dropped = [m for m in entry["models"] if counts.get(m, 0) >= DROP_MODEL_AFTER]
+        if len(dropped) == len(entry["models"]) and not result.ok_models:
+            dropped = []  # never empty an entry; provider-level rules handle a dead provider
+        models = result.ok_models + [m for m in entry["models"] if m not in result.ok_models and m not in dropped]
+        for model in dropped:
+            counts.pop(model, None)
+        if not counts:
+            model_streaks.pop(result.name, None)
+        if models != entry["models"]:
+            changes.append(f"{entry['name']}: models -> {models}" + (f" (dropped {dropped})" if dropped else ""))
+            entry["models"] = models
 
     for result in entries:
         entry = by_name.get(result.name)
@@ -361,25 +384,19 @@ def merge(registry: dict[str, Any], state: dict[str, Any], entries: list[EntryRe
         old_status = entry.get("status", "active")
         if result.ok_models:
             streaks.pop(result.name, None)
+            busy_streaks.pop(result.name, None)
             new_status = "active"
-            if not entry.get("pin_models"):
-                counts = model_streaks.setdefault(result.name, {})
-                for model in result.ok_models:
-                    counts.pop(model, None)
-                for model in result.hard_failed:
-                    counts[model] = counts.get(model, 0) + 1
-                dropped = [m for m in entry["models"] if counts.get(m, 0) >= DROP_MODEL_AFTER]
-                models = result.ok_models + [m for m in entry["models"] if m not in result.ok_models and m not in dropped]
-                for model in dropped:
-                    counts.pop(model, None)
-                if not counts:
-                    model_streaks.pop(result.name, None)
-                if models != entry["models"]:
-                    changes.append(f"{entry['name']}: models -> {models}" + (f" (dropped {dropped})" if dropped else ""))
-                    entry["models"] = models
+            prune_models(entry, result)
         elif result.busy:
-            new_status = "busy" if old_status != "disabled" else "disabled"
+            # Models that fail hard while others are rate limited are still dead.
+            prune_models(entry, result)
+            busy_streaks[result.name] = busy_streaks.get(result.name, 0) + 1
+            if old_status == "disabled" or busy_streaks[result.name] >= BUSY_DISABLE_AFTER:
+                new_status = "disabled"
+            else:
+                new_status = "busy"
         else:
+            busy_streaks.pop(result.name, None)
             streaks[result.name] = streaks.get(result.name, 0) + 1
             new_status = "disabled" if streaks[result.name] >= DISABLE_AFTER else old_status
         if new_status != old_status:
