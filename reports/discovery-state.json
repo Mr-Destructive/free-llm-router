@@ -1,4 +1,19 @@
 {
-  "fail_streak": {},
-  "model_fail_streak": {}
+  "fail_streak": {
+    "pollinations": 1
+  },
+  "model_fail_streak": {
+    "zen": {
+      "mimo-v2.5-free": 1
+    },
+    "llm7": {
+      "minimax-m2.7": 1,
+      "gpt-oss": 1,
+      "codestral-latest": 1
+    }
+  },
+  "busy_streak": {
+    "zen": 1,
+    "llm7": 1
+  }
 }
