@@ -95,9 +95,18 @@ def test_clean_repeated_dedupes_streamed_copies():
 
 
 def test_configured_providers_include_anonymous_backbone():
-    providers = configured_providers()
-    names = {provider.name for provider in providers}
-    assert names >= {"gemini", "zen", "kilo", "ovh", "llm7"}
+    # The registry is rewritten daily by discovery: derive expectations from it.
+    from free_llm_router.registry import USABLE
+
+    entries = load_registry()["providers"]
+    usable = [e for e in entries if e.get("status", "active") in USABLE]
+    anonymous = {e["name"] for e in usable
+                 if not (isinstance(e.get("auth"), dict) and "env" in e["auth"])}
+    disabled = {e["name"] for e in entries if e.get("status", "active") not in USABLE}
+    names = {provider.name for provider in configured_providers()}
+    assert anonymous, "registry has no usable anonymous provider"
+    assert names >= {"gemini"} | anonymous
+    assert not names & disabled
 
 
 def test_zen_uses_public_bearer_and_opencode_agent():
